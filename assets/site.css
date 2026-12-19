@@ -1085,7 +1085,7 @@ p{margin:0;text-wrap:pretty}
 @media(max-width:360px){.tiles{gap:6px}.tile{padding:12px 8px;gap:6px}.tile>.ic{font-size:16px}}
 @media(min-width:601px) and (max-width:900px){.direct{justify-content:center}}
 
-/* ---------- Реквизиты в футере ---------- */
+/* ---------- Юридические ссылки в футере ---------- */
 .foot-legal{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:13px;color:var(--muted)}
 .foot-legal .req{flex:1 1 100%}
 .foot-legal a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);opacity:.85;text-decoration:none}

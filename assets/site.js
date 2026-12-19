@@ -233,24 +233,7 @@
     });
   }
 
-  /* Тарифы: скидка за срок — 3 месяца −10 %, полгода −15 %, год −20 % */
-  var OFF = { 1: 0, 3: .10, 6: .15, 12: .20 };
-  var rub = function (n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; };
-  var LONG = { 3: '3 месяца', 6: 'Полгода', 12: 'Год' };
-  function setPeriod(k) {
-    $$('.period button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.k == k); });
-    $$('.price[data-m]').forEach(function (el) {
-      var m = Number(el.dataset.m), dev = Number(el.dataset.d), per = m * (1 - OFF[k]), b = $('b', el), pe = $('[data-pe]', el.parentNode);
-      b.textContent = rub(per);
-      el.querySelector('span').textContent = 'в месяц';
-      pe.textContent = k == 1
-        ? 'Около ' + Math.round(per / 30) + ' ₽ в день, ' + Math.round(per / dev) + ' ₽ за устройство'
-        : LONG[k] + ' за ' + rub(per * k) + ', экономия ' + rub((m - per) * k);
-      if (!reduce) b.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: EASE });
-    });
-  }
-  $$('.period button').forEach(function (b) { b.addEventListener('click', function () { setPeriod(Number(b.dataset.k)); }); });
-  setPeriod(1);
+  /* Тарифы рисует assets/tariffs.js: цены только с сервера (GET billing/config) */
 
   /* Все приложения сразу: плитки загораются по очереди */
   var apps = $('[data-apps]');

@@ -30,7 +30,8 @@
 <link rel="preload" href="assets/fonts/golos-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&amp;text=StepVPN&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=ab9">
+<link rel="stylesheet" href="assets/site.css?v=pay2">
+<link rel="stylesheet" href="assets/pay.css?v=pay2">
 <script>/* Тема ставится до отрисовки: по умолчанию тёмная, светлая — только если человек сам её выбрал */(function(d){var t='dark';try{if(localStorage.getItem('stepvpn-theme')==='light')t='light'}catch(e){}d.dataset.theme=d.dataset.mode=t;if(t==='light'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#F3F4F1'}})(document.documentElement)</script>
 </head>
 <body>
@@ -79,6 +80,7 @@
     <a href="#help" data-go="help">Помощь</a>
   </nav>
   <button class="theme-btn" type="button" data-theme-toggle aria-label="Переключить тему"><svg class="ic sun"><use href="#i-sun"/></svg><svg class="ic moon"><use href="#i-moon"/></svg></button>
+  <a class="btn sm ghost acc-link" href="account/" aria-label="Личный кабинет"><svg class="ic"><use href="#i-user-check"/></svg><span class="lbl">Войти</span></a>
   <a class="btn sm" href="#download" data-go="download" aria-label="Скачать"><svg class="ic"><use href="#i-down"/></svg><span class="lbl">Скачать</span></a>
   <button class="menu-btn" type="button" data-menu aria-controls="topNav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
 </header>
@@ -345,44 +347,15 @@
       <div class="sec-head" data-reveal>
         <span class="eyebrow">Тарифы</span>
         <h2>Дороже обычного VPN. И&nbsp;есть за&nbsp;что</h2>
-        <p class="lead">Первые 7 дней бесплатно, а за 3 месяца, полгода или год — скидка до 20%. Во всех тарифах одно и то же: все сайты и сервисы, российские приложения с включённым VPN, YouTube без рекламы, шифрование и приложения для всех платформ.</p>
+        <p class="lead">Первые 7 дней бесплатно, а за долгий срок — скидка. Тарифы отличаются только числом устройств. Оплатить можно картой или через СБП в <a class="lnk" href="account/">личном кабинете</a>.</p>
       </div>
       <div class="worth" data-reveal>
         <div><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Своя чистая линия</b><span>не дешёвый адрес дата-центра, поэтому без капчи и блокировок аккаунтов</span></div>
         <div><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/></svg></i><b>Серверы без перегруза</b><span>до 100 Мбит/с в любое время суток</span></div>
         <div><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a4 4 0 0 0 4 4h8"/><path d="M6 20v-6"/><path d="M15 11l3 3-3 3"/><circle cx="6" cy="4" r="1.5"/></svg></i><b>Два пути сразу</b><span>российское и зарубежное работают одновременно, VPN не выключается</span></div>
       </div>
-      <div class="period" role="radiogroup" aria-label="Срок подписки" data-reveal><button type="button" role="radio" aria-checked="true" data-k="1">Месяц</button><button type="button" role="radio" aria-checked="false" data-k="3">3 месяца<em>−10%</em></button><button type="button" role="radio" aria-checked="false" data-k="6">Полгода<em>−15%</em></button><button type="button" role="radio" aria-checked="false" data-k="12">Год<em>−20%</em></button></div>
-      <div class="plans">
-        <article class="plan trial" data-reveal>
-          <span class="pn">Пробный</span>
-          <div class="price"><b>0 ₽</b><span>7 дней</span></div>
-          <p class="pd">До 3 устройств</p>
-          <p class="pe">Все возможности, без ограничений</p>
-          <a class="btn" href="#download" data-go="download">Начать бесплатно</a>
-        </article>
-        <article class="plan" data-reveal>
-          <span class="pn">Для себя</span>
-          <div class="price" data-m="700" data-d="3"><b>700 ₽</b><span>в месяц</span></div>
-          <p class="pd">До 3 устройств</p>
-          <p class="pe" data-pe>Около 23 ₽ в день: телефон, ноутбук и телевизор</p>
-          <a class="btn ghost" href="#download" data-go="download">Выбрать</a>
-        </article>
-        <article class="plan hot" data-reveal>
-          <span class="pn">Для семьи</span>
-          <div class="price" data-m="1000" data-d="6"><b>1000 ₽</b><span>в месяц</span></div>
-          <p class="pd">До 6 устройств</p>
-          <p class="pe" data-pe>Около 33 ₽ в день, 167 ₽ за устройство</p>
-          <a class="btn sig" href="#download" data-go="download">Выбрать</a>
-        </article>
-        <article class="plan" data-reveal>
-          <span class="pn">Для большой семьи</span>
-          <div class="price" data-m="1500" data-d="15"><b>1500 ₽</b><span>в месяц</span></div>
-          <p class="pd">До 15 устройств</p>
-          <p class="pe" data-pe>50 ₽ в день, 100 ₽ за устройство</p>
-          <a class="btn ghost" href="#download" data-go="download">Выбрать</a>
-        </article>
-      </div>
+      <div data-tariffs data-reveal aria-live="polite"></div>
+      <noscript><p class="lead">Тарифы и цены: <a href="offer.html#prices">публичная оферта</a>.</p></noscript>
     </div>
   </section>
 
@@ -564,6 +537,7 @@
           <li><a href="#security" data-go="security">Безопасность</a></li>
           <li><a href="#compare" data-go="compare">Сравнение</a></li>
           <li><a href="#pricing" data-go="pricing">Тарифы</a></li>
+          <li><a href="account/">Личный кабинет и оплата</a></li>
         </ul>
       </nav>
       <nav class="f-col" aria-label="Скачать">
@@ -596,6 +570,7 @@
         <a href="privacy.html">Политика конфиденциальности</a>
         <a href="terms.html">Пользовательское соглашение</a>
         <a href="offer.html">Публичная оферта</a>
+        <a href="contacts.html">Контакты</a>
         <a class="f-up" href="#top" data-go="top">Наверх<svg class="ic"><use href="#i-arrow"/></svg></a>
       </nav>
     </div>
@@ -603,7 +578,10 @@
 </footer>
 
 <button class="totop" id="toTop" type="button" aria-label="Наверх"><svg class="ic"><use href="#i-arrow"/></svg></button>
-<script src="config.js?v=ab9"></script>
-<script src="assets/site.js?v=ab9"></script>
+<script src="config.js?v=pay2"></script>
+<script src="assets/site.js?v=pay2"></script>
+<script src="assets/api.js?v=pay2"></script>
+<script src="assets/tariffs.js?v=pay2"></script>
+<script>StepTariffs.mount(document.querySelector('[data-tariffs]'), { mode: 'home', accountHref: 'account/', trialHref: '#download', offerHref: 'offer.html' });</script>
 </body>
 </html>

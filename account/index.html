@@ -155,57 +155,73 @@
 
     <!-- Тарифы и оплата -->
     <section class="view" data-view="pay" hidden>
-      <div class="acc-title">
-        <div>
-          <h1 data-pay-title>Тарифы и оплата</h1>
-          <p data-pay-lead>Выберите тариф и срок. Чем дольше срок, тем дешевле месяц.</p>
+      <!-- Шаг 1: тарифы -->
+      <div class="pay-stage" data-stage="pick">
+        <div class="pay-back"><button class="btn sm ghost" type="button" data-back-dash><svg class="ic flip"><use href="#i-arrow"/></svg>В кабинет</button></div>
+        <div class="tf-hero">
+          <span class="tf-kick" data-pay-kick hidden><svg class="ic"><use href="#i-sparkle"/></svg><span></span></span>
+          <h1 data-pay-title>Один VPN. Выберите, <br class="dk">на сколько устройств</h1>
+          <p data-pay-lead>Набор возможностей у всех тарифов одинаковый. Вы выбираете только число устройств и срок: чем дольше, тем дешевле.</p>
         </div>
-        <button class="btn sm ghost" type="button" data-back-dash><svg class="ic flip"><use href="#i-arrow"/></svg>В кабинет</button>
+        <div data-pick></div>
       </div>
-      <div class="checkout">
-        <div class="steps">
-          <div class="panel">
-            <div class="step-h"><i>1</i><h2>Тариф и срок</h2></div>
-            <div data-pick></div>
-          </div>
-          <div class="panel">
-            <div class="step-h"><i>2</i><h2>Промокод</h2></div>
-            <button class="lnk promo-toggle" type="button" data-promo-open aria-expanded="false"><svg class="ic"><use href="#i-tag"/></svg>Есть промокод?</button>
-            <form class="promo" data-promo novalidate hidden>
-              <label class="sr" for="promo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Промокод</label>
-              <input class="input" id="promo" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Введите промокод">
-              <button class="btn ghost" type="submit">Применить</button>
-            </form>
-            <p class="msg" data-promo-msg role="status" hidden style="margin-top:10px"></p>
-          </div>
-          <div class="panel">
-            <div class="step-h"><i>3</i><h2>Способ оплаты</h2></div>
-            <div class="methods" role="radiogroup" aria-label="Способ оплаты" data-methods>
-              <button class="method" type="button" role="radio" aria-checked="true" data-method="card">
-                <span class="mi"><svg class="ic"><use href="#i-card"/></svg></span>
-                <span><b>Банковская карта</b><small>Можно с автопродлением</small></span>
-              </button>
-              <button class="method" type="button" role="radio" aria-checked="false" data-method="sbp">
-                <span class="mi"><svg class="ic"><use href="#i-qr"/></svg></span>
-                <span><b>СБП</b><small>Разовая оплата, без автопродления</small></span>
-              </button>
-            </div>
-            <div class="recur" data-recur>
-              <label class="check"><input type="checkbox" data-recurring><span><b>Продлевать автоматически</b><small data-recur-text>Спишем ту же сумму за следующий срок за сутки до конца подписки. Отключить можно в кабинете и в приложении в один клик.</small></span></label>
-            </div>
-          </div>
+
+      <!-- Шаг 2: оплата выбранного тарифа -->
+      <div class="pay-stage" data-stage="checkout" hidden>
+        <div class="o-nav">
+          <button class="o-back" type="button" data-edit aria-label="Назад к тарифам"><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <h1>Оплата</h1>
+          <span></span>
         </div>
-        <aside class="panel summary" aria-label="Итог">
-          <h2>К оплате</h2>
-          <div class="sum-rows" data-sum></div>
-          <div class="sum-total"><span>Итого</span><b data-total>—</b></div>
-          <label class="check"><input type="checkbox" data-offer><span>Я согласен с условиями <a href="/offer.html" target="_blank" rel="noopener">публичной оферты</a> и <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки данных</a></span></label>
-          <p class="msg is-bad" data-pay-msg role="alert" hidden></p>
-          <button class="btn sig paybtn" type="button" data-pay disabled>Оплатить</button>
-          <p class="testmode" data-test hidden>Тестовый режим: деньги не списываются.</p>
-          <p class="testmode" data-soon hidden>Приём оплаты подключаем. Тарифы и цены уже действуют, кнопка заработает, как только оплата откроется. Промокод на дни подписки можно активировать уже сейчас.</p>
-          <p class="secure"><svg class="ic"><use href="#i-lock"/></svg>Оплата на защищённой странице платёжного сервиса. Данные карты к нам не попадают.</p>
-        </aside>
+        <div class="o-grid">
+          <div class="o-main">
+            <section class="o-order" aria-label="Ваш заказ">
+              <div class="k"><svg class="ic"><use href="#i-receipt"/></svg>Ваш заказ<button class="o-edit" type="button" data-edit2>Изменить</button></div>
+              <h2 data-order-title>—</h2>
+              <div class="sub" data-order-sub></div>
+              <div class="o-lines" data-sum></div>
+              <div class="o-total"><span>К оплате</span><s data-order-full hidden></s><b data-total>—</b></div>
+            </section>
+
+            <section class="o-sec">
+              <h3>Способ оплаты</h3>
+              <div class="methods" role="radiogroup" aria-label="Способ оплаты" data-methods>
+                <button class="method" type="button" role="radio" aria-checked="true" data-method="sbp">
+                  <span class="mi txt">СБП</span>
+                  <span><b>Оплата через СБП</b><small>Разово, без автопродления</small></span>
+                  <i class="o-radio" aria-hidden="true"></i>
+                </button>
+                <button class="method" type="button" role="radio" aria-checked="false" data-method="card">
+                  <span class="mi"><svg class="ic"><use href="#i-card"/></svg></span>
+                  <span><b>Банковская карта</b><small>Можно с автопродлением</small></span>
+                  <i class="o-radio" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="recur" data-recur hidden>
+                <label class="check"><input type="checkbox" data-recurring><span><b>Продлевать автоматически</b><small data-recur-text></small></span></label>
+              </div>
+            </section>
+
+            <section class="o-sec">
+              <button class="lnk promo-toggle" type="button" data-promo-open aria-expanded="false"><svg class="ic"><use href="#i-tag"/></svg>Есть промокод?</button>
+              <form class="promo" data-promo novalidate hidden>
+                <label class="sr" for="promo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Промокод</label>
+                <input class="input" id="promo" name="promo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Введите промокод">
+                <button class="btn ghost" type="submit">Применить</button>
+              </form>
+              <p class="msg" data-promo-msg role="status" hidden style="margin-top:10px"></p>
+            </section>
+          </div>
+
+          <aside class="o-side" aria-label="Оплата">
+            <label class="check"><input type="checkbox" data-offer><span>Я согласен с условиями <a href="/offer.html" target="_blank" rel="noopener">публичной оферты</a> и <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки данных</a></span></label>
+            <p class="msg is-bad" data-pay-msg role="alert" hidden></p>
+            <button class="btn sig paybtn" type="button" data-pay disabled>Оплатить</button>
+            <p class="testmode" data-test hidden>Тестовый режим: деньги не списываются.</p>
+            <p class="testmode" data-soon hidden>Приём оплаты подключаем. Тарифы и цены уже действуют, кнопка заработает, как только оплата откроется. Промокод на дни подписки можно активировать уже сейчас.</p>
+            <p class="secure"><svg class="ic"><use href="#i-lock"/></svg>Оплата на защищённой странице платёжного сервиса. Данные карты к нам не попадают.</p>
+          </aside>
+        </div>
       </div>
     </section>
   </div>

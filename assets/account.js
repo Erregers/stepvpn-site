@@ -24,7 +24,7 @@
     account: null, target: null, methods: null,
     email: '', purpose: 'register', resendAt: 0,
     poll: null, popup: null,
-    picker: null, cfg: null, method: 'card', percent: 0, promo: '', promoPlan: null, paying: false
+    picker: null, cfg: null, method: 'sbp', percent: 0, promo: '', promoPlan: null, paying: false
   };
 
   /* ---------- виды ---------- */
@@ -288,7 +288,7 @@
       st.account = acc;
       var t = st.target || {}; st.target = null;
       renderDash();
-      if (t.to === 'pay' || t.to === 'tariffs') openPay(t.plan, t.months);
+      if (t.to === 'pay' || t.to === 'tariffs') openPay(t.plan, t.months, t.to === 'pay' && t.plan ? 'checkout' : 'pick');
       else show('dash');
       loadPayments();
     }, function (err) {
@@ -424,32 +424,54 @@
   });
 
   /* ---------- тарифы и оплата ---------- */
-  function openPay(plan, months) {
+  /* Два шага: «pick» — страница тарифов, «checkout» — оплата выбранного тарифа и срока */
+  function stage(name) {
+    st.stage = name;
+    $$('[data-stage]').forEach(function (v) { v.hidden = v.dataset.stage !== name; });
+    msg('[data-pay-msg]', '');
+    try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    if (name === 'checkout') { methods(); summary(); }
+  }
+  function openPay(plan, months, to) {
     show('pay');
     msg('[data-pay-msg]', '');
     var sub = (st.account && st.account.subscription) || {};
-    $('[data-pay-title]').textContent = PAID[sub.plan] && sub.active ? 'Продление подписки' : 'Тарифы и оплата';
-    $('[data-pay-lead]').textContent = PAID[sub.plan] && sub.active
+    var active = !!(PAID[sub.plan] && sub.active);
+    $('[data-pay-lead]').textContent = active
       ? 'Новый срок добавится к текущему: оплаченные дни не пропадут.'
-      : 'Выберите тариф и срок. Чем дольше срок, тем дешевле месяц.';
+      : 'Набор возможностей у всех тарифов одинаковый. Вы выбираете только число устройств и срок: чем дольше, тем дешевле.';
     $('[data-back-dash]').hidden = false;
+    stage('pick');
     if (!st.picker) {
       st.picker = T.mount($('[data-pick]'), {
-        mode: 'pick', plan: plan || sub.plan || '', months: months || 0, every: false, trial: false, offerHref: '/offer.html',
-        onChange: summary, onError: function () { payButton(); }
+        mode: 'pick', page: true, plan: plan || sub.plan || '', months: months || 0, active: active, offerHref: '/offer.html',
+        onPay: function () { stage('checkout'); }, onChange: function () { if (st.stage === 'checkout') summary(); },
+        onError: function () { payButton(); }
       });
     } else {
-      var o = {};
+      var o = { active: active };
       if (plan) o.plan = plan;
       if (months) o.months = months;
       st.picker.set(o);
     }
-    T.config().then(function (cfg) { st.cfg = cfg; methods(); summary(); }, function () { payButton(); });
+    T.config().then(function (cfg) {
+      st.cfg = cfg;
+      var tr = cfg.trial || {}, kick = $('[data-pay-kick]');
+      kick.hidden = !(tr.days && tr.available !== false && !(tr.card && !tr.free) && !active);
+      if (!kick.hidden) kick.lastElementChild.textContent = tr.days + ' дней бесплатно на любом тарифе';
+      if (to === 'checkout') {
+        // тариф из ссылки приложения: сразу к оплате, если такой тариф и срок есть в конфигурации
+        var p = A.plan(cfg, plan), ok = p && A.price(p, Number(months) || st.picker.state.months, 0);
+        if (ok) { st.picker.set({ plan: p.code }); stage('checkout'); }
+      }
+      methods(); summary();
+    }, function () { payButton(); });
   }
+  $$('[data-edit],[data-edit2]').forEach(function (b) { b.addEventListener('click', function () { stage('pick'); }); });
   $('[data-back-dash]').addEventListener('click', function () { renderDash(); show('dash'); });
 
   function methods() {
-    var list = (st.cfg && st.cfg.methods) || [{ code: 'card', recurring: true }, { code: 'sbp', recurring: false }];
+    var list = (st.cfg && st.cfg.methods) || [{ code: 'sbp', recurring: false }, { code: 'card', recurring: true }];
     var codes = list.map(function (m) { return m.code; });
     $$('[data-method]').forEach(function (b) { b.hidden = codes.indexOf(b.dataset.method) < 0; });
     if (codes.indexOf(st.method) < 0) st.method = codes[0] || 'card';
@@ -482,13 +504,15 @@
     var c = current(), rows = $('[data-sum]');
     if (!c) { rows.innerHTML = ''; $('[data-total]').textContent = '—'; return payButton(); }
     var x = c.price, h = '';
-    h += '<div><span>Тариф</span><b>' + A.esc(c.plan.title) + '</b></div>';
-    h += '<div><span>Устройств</span><b>до ' + c.plan.devices + '</b></div>';
-    h += '<div><span>Срок</span><b>' + A.months(c.months) + '</b></div>';
-    if (x.full > x.total) h += '<div><span>Без скидки</span><b><s class="muted">' + A.rub(x.full) + '</s></b></div><div class="disc"><span>Скидка за срок</span><b>−' + A.rub(x.full - x.total) + '</b></div>';
+    $('[data-order-title]').textContent = c.plan.title;
+    $('[data-order-sub]').textContent = 'до ' + c.plan.devices + ' ' + (c.plan.devices % 10 === 1 && c.plan.devices % 100 !== 11 ? 'устройства' : 'устройств') + ' · ' + A.months(c.months);
+    if (x.full > x.total) h += '<div class="disc"><span>Скидка за ' + A.months(c.months) + '</span><b>−' + A.rub(x.full - x.total) + '</b></div>';
     if (c.applies) h += '<div class="disc"><span>Промокод ' + A.esc(st.promo) + '</span><b>−' + A.rub(x.total - x.pay) + '</b></div>';
     else if (st.percent && st.promoPlan) h += '<div><span>Промокод ' + A.esc(st.promo) + '</span><b class="muted">не для этого тарифа</b></div>';
-    h += '<div><span>Способ</span><b>' + (st.method === 'sbp' ? 'СБП, разово' : 'Карта') + '</b></div>';
+    h += '<div><span>Способ</span><b>' + (st.method === 'sbp' ? 'СБП, разово' : 'Банковская карта') + '</b></div>';
+    var fl = $('[data-order-full]');
+    fl.hidden = !(x.full > x.pay);
+    fl.textContent = x.full > x.pay ? A.rub(x.full) : '';
     rows.innerHTML = h;
     $('[data-total]').textContent = A.rub(x.pay);
     var per = c.months === 1 ? 'каждый месяц' : 'каждые ' + A.months(c.months);
@@ -521,7 +545,7 @@
     A.call('billing/promo/redeem', { method: 'POST', auth: true, body: { code: code } }).then(function (r) {
       if (r.discount && r.discount.percent) {
         st.percent = Number(r.discount.percent) || 0; st.promo = r.discount.code || code; st.promoPlan = r.discount.plan || null;
-        st.picker.set(st.promoPlan ? { percent: st.percent, promoPlan: st.promoPlan, plan: st.promoPlan } : { percent: st.percent, promoPlan: null });
+        if (st.promoPlan) st.picker.set({ plan: st.promoPlan });
         msg('[data-promo-msg]', r.message || ('Скидка ' + st.percent + ' % применена.'), 'ok');
       } else {
         if (r.subscription) st.account.subscription = r.subscription;

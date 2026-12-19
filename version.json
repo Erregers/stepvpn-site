@@ -2,10 +2,10 @@
   "android": {
     "versionCode": 16,
     "versionName": "1.0.17",
-    "url": "https://kubik-595df8.duckdns.org:18444/dl/StepVPN.apk",
-    "sha256": "d09848041798f1cee5c2e806e2d883f39507407336ffaf838eb6cadd6a4c66ce",
+    "url": "https://stepvpn.ru/StepVPN.apk",
+    "sha256": "edb8b320ab78bdf307ec5e3a18301fce90c482ce3ebbbc3c007676f4b5c6308b",
     "size": 65225483,
-    "notes": "Новая подпись: обновление поверх не встанет\nУдалите StepVPN и установите заново с сайта https://kubik-595df8.duckdns.org:18444\nПосле установки войдите через Telegram"
+    "notes": "Оплата и тарифы теперь на сайте\nВход через Telegram\nИсправлены ошибки"
   },
   "windows": {
     "build": 16,

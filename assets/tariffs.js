@@ -162,14 +162,30 @@
         '<footer class="tf-foot"><p>Платёж проводит платёжный сервис · Данные карты на сайте не вводятся</p><p>Условия — в <a href="' + (opts.offerHref || 'offer.html') + '#prices">публичной оферте</a></p></footer>';
     }
 
+    /* Компактная строка тарифа для экрана приложения: выбор радиокнопкой, цена в месяц и итог за срок */
+    function rowHTML(p) {
+      var c = A.esc(p.code), pop = p.code === POPULAR, info = INFO[p.code] || {};
+      return '<button type="button" class="tf-row' + (pop ? ' pop' : '') + '" role="radio" aria-checked="false" data-row="' + c + '">' +
+        (pop ? '<span class="tf-pill">' + ICON('i-sparkle') + 'Популярный</span>' : '') +
+        '<i class="o-radio" aria-hidden="true"></i>' +
+        '<span class="tf-rl"><b>' + A.esc(p.title) + '</b></span>' +
+        '<span class="tf-pm"><b data-num="perMonth" data-p="' + c + '">0</b><small>₽/мес</small></span>' +
+        '<span class="tf-rb"><span class="d">' + ICON('i-devices') + 'до\u00a0' + upTo(p.devices) + '</span>' +
+        '<span class="tt"><span data-tot="' + c + '"></span> <s data-full="' + c + '"></s></span></span>' +
+        '<span data-savewrap="' + c + '" hidden><span data-save="' + c + '"></span></span></button>';
+    }
+
     function draw() {
       var ms = monthsList();
       if (ms.indexOf(st.months) < 0) st.months = ms[0];
       if (!A.plan(st.cfg, st.plan)) st.plan = A.plan(st.cfg, POPULAR) ? POPULAR : planList()[0].code;
-      var h = '<section class="tf-pick">' + periodHTML(ms) + '<p class="tf-hint" data-hint></p></section>' +
+      var h;
+      if (opts.compact) h = '<section class="tf-pick"><h2 class="tf-lab">Срок</h2>' + periodHTML(ms) + '<p class="tf-hint" data-hint></p></section>' +
+        '<section class="tf-rows" role="radiogroup" aria-label="Тариф"><h2 class="tf-lab">Тариф</h2>' + planList().map(rowHTML).join('') + '</section>';
+      else h = '<section class="tf-pick">' + periodHTML(ms) + '<p class="tf-hint" data-hint></p></section>' +
         '<section class="tf-cards" aria-label="Тарифы">' + planList().map(function (p, i) { return cardHTML(p, i, ms); }).join('') + '</section>';
       var tr = trial();
-      if (!pick && tr && opts.trial !== false) {
+      if (!pick && !opts.compact && tr && opts.trial !== false) {
         h += '<div class="tf-trial">' + ICON('i-sparkle') + '<p><b>' + tr.days + ' дней бесплатно</b>' + (!isFree(tr)
           ? ' — оформляется в приложении StepVPN, до ' + upTo(tr.devices) + '. Условия пробного периода приложение покажет до подтверждения.'
           : ' — сразу после регистрации, до ' + upTo(tr.devices) + '. Карта не нужна, ничего не спишется само.') + '</p>' +
@@ -193,6 +209,7 @@
         var vals = { perMonth: x.perMonth, perDev: x.perDev, pay: x.pay }, q = function (s) { return el.querySelector(s); };
         Array.prototype.forEach.call(el.querySelectorAll('[data-num][data-p="' + p.code + '"]'), function (n) { if (first) { n.dataset.v = vals[n.dataset.num]; n.textContent = nf(vals[n.dataset.num]); } else tween(n, vals[n.dataset.num]); });
         var tot = q('[data-tot="' + p.code + '"]'); if (!tot) return;
+        var row = q('[data-row="' + p.code + '"]'); if (row) row.setAttribute('aria-checked', p.code === st.plan);
         tot.textContent = m === 1 ? 'Оплата раз в месяц' : 'за ' + A.months(m).replace(/^(\d+) /, '$1\u00a0') + ' — ' + rub(x.pay);
         var f = q('[data-full="' + p.code + '"]'); f.textContent = x.save ? rub(x.full) : ''; f.hidden = !x.save;
         var w = q('[data-savewrap="' + p.code + '"]'); w.hidden = !x.save;
@@ -225,6 +242,8 @@
         if (opts.onChange) opts.onChange(st);
         return;
       }
+      var r = e.target.closest('[data-row]');
+      if (r && root.contains(r)) { st.plan = r.dataset.row; paint(false); if (opts.onChange) opts.onChange(st); return; }
       var c = e.target.closest('button[data-buy]');
       if (c && pick && root.contains(c)) { st.plan = c.dataset.buy; if (opts.onChange) opts.onChange(st); if (opts.onPay) opts.onPay(st.plan, st.months); }
     });

@@ -417,3 +417,79 @@
   .o-main .o-order{margin-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.o-order{animation:none}}
+
+/* ---------- Плашки скидок и «без скидки»: контраст WCAG AA в обеих темах ----------
+   Скидка: тёмно-зелёный текст на светло-зелёной плашке (светлая тема), мятный на тёмно-зелёной (тёмная).
+   «Без скидки»: светлая нейтральная плашка с тёмным текстом, как у скидок; на выбранном сроке — тот же приём. */
+.tf-period{--chip:light-dark(#CFE8DA,#1C3A2D);--chipTx:light-dark(#0B5B37,#7BEDB5);--chipNo:light-dark(#E2E5DD,#30343B);--chipNoTx:light-dark(#22262D,#ECEEF1)}
+.tf-period button em{background:var(--chip);color:var(--chipTx)}
+.tf-period button em.none{background:var(--chipNo);color:var(--chipNoTx);font-weight:600;padding:4px 8px;font-size:11px}
+.tf-period button[aria-checked=true] em{background:light-dark(#5BE3A0,#0B5B37);color:light-dark(#06110B,#FFFFFF)}
+.tf-period button[aria-checked=true] em.none{background:light-dark(#E9ECE6,#D9DDD5);color:#0E0F12;opacity:1}
+
+/* ---------- Режим «из приложения»: экран, а не сайт ---------- */
+.inapp body{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+.inapp .wrap{max-width:560px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.inapp .acc-main{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh}
+.inapp .btn,.inapp .btn.sm,.inapp .lnk,.inapp .method,.inapp .tabs button,.inapp .toggle,.inapp .o-edit{min-height:44px}
+.inapp .input{min-height:48px}
+.inapp .btn.sm{padding:0 16px}
+.inapp .check{min-height:44px;align-items:flex-start}
+.inapp .check input{width:24px;height:24px}
+.inapp .tf{--gap:12px}
+.inapp [data-view=pay] .tf-hero{padding:2px 0 0}
+.inapp [data-view=pay] .tf-hero h1{font-size:26px}
+.inapp [data-view=pay] .tf-hero p[data-pay-lead]{display:none}
+.inapp [data-view=pay] .tf-pick{padding-top:14px}
+.inapp .o-nav,.inapp .o-order,.inapp [data-edit2],.inapp .tf-ribbon{display:none!important}
+.inapp .pay-stage[data-stage=checkout]{margin-top:6px}
+.inapp .o-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.inapp .o-sec{margin-top:18px}
+.inapp .o-sec h3,.tf-lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.inapp .tf-pick .tf-lab+.tf-period{margin-top:0}
+.inapp .tf-period button{height:84px}
+.inapp .tf-period button b{font-size:24px}
+.fine{margin:10px 2px 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.fine[hidden]{display:none}
+.inapp .methods{grid-template-columns:minmax(0,1fr);gap:8px}
+.inapp .o-side{display:contents}
+.inapp .o-side>*{margin-top:12px}
+.inapp .o-side .paybtn{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;box-shadow:0 0 0 8px var(--paper),0 14px 28px -8px color-mix(in srgb,var(--sig) 55%,transparent)}
+.inapp .o-side .check{font-size:13px;line-height:1.4;padding:8px 0}
+.inapp .o-side .check span{min-width:0;overflow-wrap:anywhere}
+.inapp .paybtn{min-height:56px}
+.inapp .secure{display:none}
+.inapp .subcard,.inapp .panel{border-radius:20px}
+.inapp .dash{grid-template-columns:minmax(0,1fr)}
+.inapp .result{margin-top:10vh}
+.inapp .result h1{font-size:26px}
+
+/* ---------- Компактный выбор тарифа (экран приложения): радиокнопки вместо больших карточек ---------- */
+.tf-rows{display:grid;gap:10px;margin-top:20px}
+.tf-rows .tf-lab{margin-bottom:2px}
+.tf-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:72px;width:100%;padding:14px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color 200ms,background 200ms}
+.tf-row[aria-checked=true]{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 9%,var(--panel))}
+.tf-row:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.tf-row .o-radio{flex:none}
+.tf-row[aria-checked=true] .o-radio{background:var(--sig);border-color:var(--sig)}
+.tf-row[aria-checked=true] .o-radio::after{transform:scale(1)}
+.tf-row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"r t p" "r b b"}
+.tf-row .o-radio{grid-area:r;align-self:center}
+.tf-rl{grid-area:t;min-width:0}
+.tf-rl b{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.tf-pm{grid-area:p;display:flex;align-items:baseline;gap:3px}
+.tf-pm b{font-size:24px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.tf-pm small{font-size:13px;color:var(--muted)}
+.tf-rb{grid-area:b;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:12.5px;color:var(--muted)}
+.tf-rb .d{display:inline-flex;align-items:center;gap:6px}
+.tf-rb .d .ic{font-size:15px}
+.tf-rb .tt s{color:var(--faint)}
+.tf-row [data-savewrap]{display:none}
+.tf-pill{position:absolute;top:-11px;left:50px;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:var(--r-pill);background:light-dark(#CFE8DA,#1C3A2D);color:light-dark(#0B5B37,#7BEDB5);font-size:11.5px;font-weight:700;border:1px solid var(--paper)}
+.tf-pill .ic{font-size:12px}
+@container tf (max-width:340px){
+  .tf-row{gap:9px;padding:13px 12px}
+  .tf-pm b{font-size:21px}
+  .tf-rl b{font-size:16px}
+}
+.inapp .check a{display:inline-block;padding:13px 2px;margin:-13px -2px;position:relative}

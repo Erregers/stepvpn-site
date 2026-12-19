@@ -1,5 +1,5 @@
 /* StepVPN — сайт. Токены и движение из концептов (design/concepts/assets/stepvpn.css),
-   подача блока «Скачать» — как на странице скачивания «Астралайн». */
+   подача блока «Скачать» — как на странице скачивания конкурентов. */
 
 @font-face{font-family:"Golos Text";src:url(fonts/golos-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Golos Text";src:url(fonts/golos-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -207,7 +207,7 @@ p{margin:0;text-wrap:pretty}
 .how.lit .ok{background:var(--sigSoft);color:var(--sig);animation:pop2 520ms var(--over) both;animation-delay:calc(var(--n) * 110ms)}
 @media(max-width:900px){.how-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- Скачать (как «Астралайн») ---------- */
+/* ---------- Скачать ---------- */
 .dl{background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--plate) 70%,transparent) 30%,transparent)}
 .plats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
 .plat{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent);cursor:pointer;transition:border-color var(--t-reveal),background var(--t-reveal),transform var(--t-press) var(--ios)}

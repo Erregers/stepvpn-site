@@ -20,6 +20,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ICON = function (id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
 
+  /* Экран приложения: тарифы, способ оплаты, промокод и кнопка — на одной странице, как в приложении */
+  var SINGLE = A.inApp() || /^#t=/.test(location.hash);
   var st = {
     account: null, target: null, methods: null,
     email: '', purpose: 'register', resendAt: 0,
@@ -54,6 +56,7 @@
     ['t', 'to', 'plan', 'months'].forEach(function (k) { if (p.get(k)) out[k] = p.get(k); });
     if (out.months) out.months = Number(out.months) || 0;
     if (out.to && !/^(pay|tariffs|manage|trial)$/.test(out.to)) delete out.to;
+    if (out.t && !/^[A-Za-z0-9_-]{8,200}$/.test(out.t)) delete out.t;
     if (out.plan && !/^[a-z0-9_-]{1,32}$/.test(out.plan)) delete out.plan;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
     return out;
@@ -97,7 +100,7 @@
       $('[data-tab="register"]').hidden = !mail;
       $('[data-go-step="forgot"]').hidden = !mail;
       if (!pass) { $('[data-form="login"]').hidden = true; $('[data-form="register"]').hidden = true; }
-      if (!pass && !any) msg('[data-auth-msg]', 'Вход сейчас недоступен. Попробуйте чуть позже или напишите на support@stepvpn.ru.', 'bad');
+      if (!pass && !any) msg('[data-auth-msg]', 'Вход сейчас недоступен. Попробуйте чуть позже.', 'bad');
     });
   }
   function step(name) {
@@ -288,8 +291,8 @@
       st.account = acc;
       var t = st.target || {}; st.target = null;
       renderDash();
-      if (t.to === 'pay' || t.to === 'tariffs') openPay(t.plan, t.months, t.to === 'pay' && t.plan ? 'checkout' : 'pick');
-      else show('dash');
+      if (t.to === 'pay' || t.to === 'tariffs' || t.to === 'trial') openPay(t.plan, t.months, t.to === 'pay' && t.plan ? 'checkout' : 'pick');
+      else show('dash'); // manage и вход без цели: статус подписки, автопродление, история
       loadPayments();
     }, function (err) {
       if (err.status === 401) { A.clearSession(); return showAuth('Сессия закончилась. Войдите ещё раз.'); }
@@ -340,7 +343,6 @@
     var tg = $('[data-autorenew]', box);
     if (tg) tg.addEventListener('click', function () { autorenew(tg); });
     renderDevices();
-    renderDownloads();
   }
   function dayWord(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней'; }
 
@@ -402,15 +404,6 @@
     }, function (err) { box.innerHTML = '<p class="empty">' + A.esc(err.message) + '</p>'; });
   }
 
-  function renderDownloads() {
-    var L = (window.STEPVPN && window.STEPVPN.links) || {};
-    var items = [['appstore', 'b-apple', 'iPhone'], ['play', 'b-play', 'Android'], ['apk', 'i-down', 'Файл APK'], ['windows', 'b-win', 'Windows'], ['mac', 'b-apple', 'Mac'], ['tv', 'b-tv', 'Android TV']];
-    $('[data-dl]').innerHTML = items.map(function (i) {
-      var href = L[i[0]];
-      return '<a ' + (href ? 'href="' + A.esc(href) + '"' : 'href="/#download" aria-disabled="true"') + '>' + ICON(i[1]) + i[2] + (href ? '' : ' · скоро') + '</a>';
-    }).join('');
-  }
-
   $$('[data-logout]').forEach(function (b) {
     b.addEventListener('click', function () {
       var bye = function () { A.clearSession(); st.account = null; showAuth('Вы вышли из аккаунта.', 'ok'); };
@@ -427,10 +420,10 @@
   /* Два шага: «pick» — страница тарифов, «checkout» — оплата выбранного тарифа и срока */
   function stage(name) {
     st.stage = name;
-    $$('[data-stage]').forEach(function (v) { v.hidden = v.dataset.stage !== name; });
+    $$('[data-stage]').forEach(function (v) { v.hidden = !SINGLE && v.dataset.stage !== name; });
     msg('[data-pay-msg]', '');
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
-    if (name === 'checkout') { methods(); summary(); }
+    if (name === 'checkout' || SINGLE) { methods(); summary(); }
   }
   function openPay(plan, months, to) {
     show('pay');
@@ -444,7 +437,7 @@
     stage('pick');
     if (!st.picker) {
       st.picker = T.mount($('[data-pick]'), {
-        mode: 'pick', page: true, plan: plan || sub.plan || '', months: months || 0, active: active, offerHref: '/offer.html',
+        mode: 'pick', page: !SINGLE, compact: SINGLE, plan: plan || sub.plan || '', months: months || 0, active: active, offerHref: '/offer.html',
         onPay: function () { stage('checkout'); }, onChange: function () { if (st.stage === 'checkout') summary(); },
         onError: function () { payButton(); }
       });
@@ -470,15 +463,14 @@
   $$('[data-edit],[data-edit2]').forEach(function (b) { b.addEventListener('click', function () { stage('pick'); }); });
   $('[data-back-dash]').addEventListener('click', function () { renderDash(); show('dash'); });
 
+  /* Карта всегда с автопродлением (recurring=true), СБП — никогда: отдельной галочки нет */
   function methods() {
     var list = (st.cfg && st.cfg.methods) || [{ code: 'sbp', recurring: false }, { code: 'card', recurring: true }];
     var codes = list.map(function (m) { return m.code; });
     $$('[data-method]').forEach(function (b) { b.hidden = codes.indexOf(b.dataset.method) < 0; });
     if (codes.indexOf(st.method) < 0) st.method = codes[0] || 'card';
     $$('[data-method]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.method === st.method); });
-    var m = list.filter(function (x) { return x.code === st.method; })[0];
-    $('[data-recur]').hidden = !(m && m.recurring);
-    if ($('[data-recur]').hidden) $('[data-recurring]').checked = false;
+    $('[data-card-note]').hidden = st.method !== 'card';
   }
   $$('[data-method]').forEach(function (b) {
     b.addEventListener('click', function () { st.method = b.dataset.method; methods(); summary(); });
@@ -489,7 +481,6 @@
       var n = all[(i + 1) % all.length]; n.click(); n.focus();
     });
   });
-  $('[data-recurring]').addEventListener('change', summary);
   $('[data-offer]').addEventListener('change', function () { msg('[data-pay-msg]', ''); payButton(); });
 
   function current() {
@@ -515,11 +506,18 @@
     fl.textContent = x.full > x.pay ? A.rub(x.full) : '';
     rows.innerHTML = h;
     $('[data-total]').textContent = A.rub(x.pay);
-    var per = c.months === 1 ? 'каждый месяц' : 'каждые ' + A.months(c.months);
-    $('[data-recur-text]').textContent = $('[data-recurring]').checked
-      ? 'Согласен на автоматические списания: ' + A.rub(x.total) + ' ' + per + ' по цене тарифа на момент списания, за сутки до конца оплаченного срока. Письмо придёт за 3 дня. Отключить можно в кабинете и в приложении в один клик.'
-      : 'Если отметить, StepVPN будет продлеваться сам: ' + A.rub(x.total) + ' ' + per + ', за сутки до конца подписки, с письмом за 3 дня. Без отметки — разовая оплата.';
+    consent(x.total, c.months);
     payButton();
+  }
+  /* Текст согласия у кнопки оплаты: оферта и политика; для карты ещё и автосписание */
+  var CONSENT_BASE = null;
+  function consent(total, months) {
+    var el = $('[data-consent]');
+    if (!el) return;
+    if (CONSENT_BASE === null) CONSENT_BASE = el.innerHTML;
+    if (st.method !== 'card' || !total) { el.innerHTML = CONSENT_BASE; return; }
+    var per = months === 1 ? 'каждый месяц' : 'каждые ' + A.months(months);
+    el.innerHTML = CONSENT_BASE + '. Согласен на автоматические списания: ' + A.rub(total) + ' ' + per + ' по цене тарифа на момент списания, за сутки до конца оплаченного срока. Напоминание придёт за 3 дня. Отключить можно в любой момент в приложении';
   }
   function payButton() {
     var b = $('[data-pay]'), c = current(), cfg = st.cfg;
@@ -568,11 +566,11 @@
       return;
     }
     st.paying = true; busy(b, true); msg('[data-pay-msg]', '');
-    var recurring = st.method === 'card' && $('[data-recurring]').checked;
+    var recurring = st.method === 'card';
     var body = { plan: c.plan.code, months: c.months, method: st.method, consents: { offer: true, recurring: recurring, offer_version: A.offerVersion }, return: A.inApp() ? 'site_app' : 'site' };
     if (c.applies && st.promo) body.promo = st.promo;
     A.call('billing/checkout', { method: 'POST', auth: true, body: body }).then(function (r) {
-      if (!A.isPayUrl(r.payment_url)) throw { message: 'Сервер вернул неверную ссылку оплаты. Напишите нам на support@stepvpn.ru.' };
+      if (!A.isPayUrl(r.payment_url)) throw { message: 'Сервер вернул неверную ссылку оплаты. Попробуйте ещё раз чуть позже.' };
       A.rememberPayment({ id: r.payment_id, amount: r.amount, plan: c.plan.code, title: c.plan.title, months: c.months, method: r.method || st.method, at: Date.now() });
       location.href = r.payment_url;
     }).catch(function (err) {
@@ -593,7 +591,15 @@
     $('[data-loading-text]').textContent = 'Входим в аккаунт из приложения…';
     show('loading');
     A.call('auth/site-login', { method: 'POST', auth: false, body: { token: token } }).then(done, function (err) {
-      showAuth(err.code === 'network' || err.code === 'timeout' ? err.message : 'Ссылка из приложения устарела. Войдите тем же способом, что в приложении, — это займёт минуту.', 'bad');
+      if (err.code === 'link_expired') {
+        $('[data-expired-text]').textContent = 'Ссылка устарела. Вернитесь в приложение и откройте тарифы снова';
+        return show('expired');
+      }
+      if (err.code === 'network' || err.code === 'timeout' || err.status >= 500 || err.status === 429) {
+        $('[data-expired-text]').textContent = err.message + ' Вернитесь в приложение и откройте тарифы снова.';
+        return show('expired');
+      }
+      showAuth(err.message, 'bad');
     });
   } else if (A.session()) {
     enter();

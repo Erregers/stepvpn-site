@@ -1,12 +1,12 @@
 /* StepVPN — клиент сервера входа и оплаты для сайта (кабинет, тарифы, страницы итога оплаты).
    Тот же сервер и те же методы, что у приложения (split-vpn, server/auth: accounts.py, oauth.py, billing.py).
-   Что серверу нужно добавить для сайта (CORS, вход по одноразовой ссылке из приложения, возврат на сайт после
-   оплаты) — в SERVER-NEEDS.md. Ключей и паролей здесь нет и быть не должно: файл видит любой посетитель. */
+   Сайт и API отдаёт один сервер входа: API лежит на том же origin под /api/v1/, поэтому CORS не нужен.
+   Ключей и паролей здесь нет и быть не должно: файл видит любой посетитель. */
 (function () {
   'use strict';
 
-  /* Базовый адрес API. Тот же, что SV_SERVER в сборке приложения. Меняется только здесь. */
-  var BASE = 'https://kubik-595df8.duckdns.org:18444/api/v1/';
+  /* Базовый адрес API — единственное место. Тот же origin, что и у страниц сайта (сервер входа отдаёт и то и другое). */
+  var BASE = '/api/v1/';
   /* Services ID «Войти с Apple» для веба (developer.apple.com → Identifiers → Services IDs).
      Пусто — кнопки Apple на сайте нет, даже если сервер её разрешает (SERVER-NEEDS.md, «Apple на сайте»). */
   var APPLE_WEB_CLIENT_ID = '';
@@ -53,7 +53,7 @@
 
   /* Ошибка всегда { status, code, message } — текст сервера, если он есть, иначе понятная фраза. */
   var FALLBACK = {
-    network: 'Нет связи с сервером StepVPN. Проверьте интернет и попробуйте ещё раз.',
+    network: 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.',
     timeout: 'Сервер долго не отвечает. Попробуйте ещё раз через минуту.',
     rate_limited: 'Слишком много попыток. Подождите немного и попробуйте снова.',
     unauthorized: 'Войдите в аккаунт.',
@@ -68,7 +68,7 @@
   function call(path, opt) {
     opt = opt || {};
     var headers = { 'Accept': 'application/json' };
-    var init = { method: opt.method || 'GET', headers: headers, mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' };
+    var init = { method: opt.method || 'GET', headers: headers, mode: 'same-origin', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' };
     if (opt.body !== undefined) { headers['Content-Type'] = 'application/json'; init.body = JSON.stringify(opt.body); }
     var token = opt.auth === false ? null : session();
     if (opt.auth && !token) return Promise.reject(fail(401, 'unauthorized'));

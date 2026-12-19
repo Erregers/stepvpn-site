@@ -12,14 +12,11 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://stepvpn.ru/account/">
 <link rel="preload" href="/assets/fonts/golos-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&amp;text=StepVPN&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=pay2">
 <link rel="stylesheet" href="/assets/pay.css?v=pay2">
-<script>/* Тема до отрисовки (как на главной) и режим «из приложения» до первого кадра, чтобы шапка не мелькнула */(function(d){var t='dark';try{if(localStorage.getItem('stepvpn-theme')==='light')t='light'}catch(e){}d.dataset.theme=d.dataset.mode=t;if(t==='light'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#F3F4F1'}var a=/[?&]app=1\b/.test(location.search)||/^#t=/.test(location.hash);try{a=a||sessionStorage.getItem('stepvpn.inapp')==='1'}catch(e){}if(a)d.classList.add('inapp')})(document.documentElement)</script>
+<script>/* Тема до отрисовки и режим «из приложения» до первого кадра, чтобы шапка не мелькнула. Из приложения тема — системная (prefers-color-scheme), в обычном браузере — выбор на сайте */(function(d){var a=/[?&]app=1\b/.test(location.search)||/[#&]t=/.test(location.hash);try{a=a||sessionStorage.getItem('stepvpn.inapp')==='1'}catch(e){}var t='dark',mq=window.matchMedia&&matchMedia('(prefers-color-scheme: light)');function set(x){d.dataset.theme=d.dataset.mode=x;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=x==='light'?'#F3F4F1':'#0A0B0D'}if(a){d.classList.add('inapp');t=mq&&mq.matches?'light':'dark';if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){set(e.matches?'light':'dark')})}else{try{if(localStorage.getItem('stepvpn-theme')==='light')t='light'}catch(e){}}d.dataset.theme=d.dataset.mode=t;if(t==='light'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#F3F4F1'}})(document.documentElement)</script>
 </head>
 <body>
 <script src="/assets/icons.js?v=pay2"></script>
@@ -27,7 +24,6 @@
 <header class="top lg-top">
   <a class="brand" href="/" aria-label="StepVPN, на главную"><span data-wordmark></span></a>
   <button class="theme-btn" type="button" data-theme-toggle aria-label="Переключить тему"><svg class="ic sun"><use href="#i-sun"/></svg><svg class="ic moon"><use href="#i-moon"/></svg></button>
-  <a class="btn sm ghost" href="/#pricing" aria-label="Тарифы"><svg class="ic"><use href="#i-tag"/></svg><span class="lbl">Тарифы</span></a>
 </header>
 
 <main id="main" class="acc-main">
@@ -36,6 +32,15 @@
     <!-- Загрузка -->
     <section class="view" data-view="loading" aria-live="polite">
       <div class="wait"><span class="spin" aria-hidden="true"></span><span data-loading-text>Открываем кабинет…</span></div>
+    </section>
+
+    <!-- Ссылка из приложения устарела -->
+    <section class="view" data-view="expired" hidden>
+      <div class="panel result is-fail" role="alert">
+        <span class="badge"><svg class="ic"><use href="#i-refresh"/></svg></span>
+        <h1>Ссылка устарела</h1>
+        <p data-expired-text>Ссылка устарела. Вернитесь в приложение и откройте тарифы снова</p>
+      </div>
     </section>
 
     <!-- Вход -->
@@ -62,17 +67,17 @@
               <button type="button" role="tab" aria-selected="false" data-tab="register">Регистрация</button>
             </div>
             <form class="form" data-form="login" novalidate>
-              <div class="field"><label for="lEmail">Почта</label><input class="input" id="lEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="name@example.ru"></div>
+              <div class="field"><label for="lEmail">Почта</label><input class="input" id="lEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="Ваша почта"></div>
               <div class="field"><label for="lPass">Пароль</label><input class="input" id="lPass" name="password" type="password" autocomplete="current-password" maxlength="200" required></div>
               <button class="btn sig" type="submit">Войти</button>
               <div class="row"><button class="lnk" type="button" data-go-step="forgot">Забыли пароль?</button></div>
             </form>
             <form class="form" data-form="register" novalidate hidden>
               <div class="field"><label for="rName">Как к вам обращаться</label><input class="input" id="rName" name="name" type="text" autocomplete="given-name" maxlength="60" placeholder="Необязательно"></div>
-              <div class="field"><label for="rEmail">Почта</label><input class="input" id="rEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="name@example.ru"></div>
+              <div class="field"><label for="rEmail">Почта</label><input class="input" id="rEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required placeholder="Ваша почта"></div>
               <div class="field"><label for="rPass">Пароль</label><input class="input" id="rPass" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required placeholder="Не короче 8 знаков"></div>
               <button class="btn sig" type="submit">Получить код на почту</button>
-              <p class="note">Регистрируясь, вы принимаете <a href="/terms.html">пользовательское соглашение</a> и <a href="/privacy.html">политику обработки данных</a>.</p>
+              <p class="note">Регистрируясь, вы принимаете <a href="/offer.html">публичную оферту</a> и <a href="/privacy.html">политику обработки данных</a>.</p>
             </form>
           </div>
 
@@ -82,7 +87,7 @@
             <div class="field" data-newpass hidden><label for="cPass">Новый пароль</label><input class="input" id="cPass" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" placeholder="Не короче 8 знаков"></div>
             <button class="btn sig" type="submit">Подтвердить</button>
             <div class="row"><button class="lnk" type="button" data-resend>Отправить код ещё раз</button><button class="lnk" type="button" data-go-step="start">Назад</button></div>
-            <p class="note">Письмо от support@stepvpn.ru. Если его нет во входящих, загляните в «Спам».</p>
+            <p class="note">Если письма нет во входящих, загляните в «Спам».</p>
           </form>
 
           <form class="form" data-step="forgot" novalidate hidden>
@@ -126,7 +131,7 @@
           <div class="subcard" data-sub></div>
           <div class="panel">
             <h2>История оплат</h2>
-            <p class="sub">Последние платежи. Кассовый чек приходит на почту, которую вы указали при оплате.</p>
+            <p class="sub">Последние платежи и их статус.</p>
             <div data-payments><p class="empty">Загружаем…</p></div>
           </div>
         </div>
@@ -144,11 +149,6 @@
             <p class="note" style="margin-top:12px" data-providers></p>
             <button class="btn sm ghost app-only" type="button" data-logout style="margin-top:14px"><svg class="ic"><use href="#i-out"/></svg>Выйти на сайте</button>
           </div>
-          <div class="panel web-only">
-            <h2>Скачать StepVPN</h2>
-            <p class="sub">Подписка работает во всех приложениях.</p>
-            <div class="dl-mini" data-dl></div>
-          </div>
         </div>
       </div>
     </section>
@@ -160,7 +160,7 @@
         <div class="pay-back"><button class="btn sm ghost" type="button" data-back-dash><svg class="ic flip"><use href="#i-arrow"/></svg>В кабинет</button></div>
         <div class="tf-hero">
           <span class="tf-kick" data-pay-kick hidden><svg class="ic"><use href="#i-sparkle"/></svg><span></span></span>
-          <h1 data-pay-title>Один VPN. Выберите, <br class="dk">на сколько устройств</h1>
+          <h1 data-pay-title>Подписка</h1>
           <p data-pay-lead>Набор возможностей у всех тарифов одинаковый. Вы выбираете только число устройств и срок: чем дольше, тем дешевле.</p>
         </div>
         <div data-pick></div>
@@ -193,13 +193,11 @@
                 </button>
                 <button class="method" type="button" role="radio" aria-checked="false" data-method="card">
                   <span class="mi"><svg class="ic"><use href="#i-card"/></svg></span>
-                  <span><b>Банковская карта</b><small>Можно с автопродлением</small></span>
+                  <span><b>Банковская карта</b><small>С автопродлением</small></span>
                   <i class="o-radio" aria-hidden="true"></i>
                 </button>
               </div>
-              <div class="recur" data-recur hidden>
-                <label class="check"><input type="checkbox" data-recurring><span><b>Продлевать автоматически</b><small data-recur-text></small></span></label>
-              </div>
+              <p class="fine" data-card-note hidden>С автопродлением. Отключить можно в любой момент в приложении</p>
             </section>
 
             <section class="o-sec">
@@ -214,7 +212,7 @@
           </div>
 
           <aside class="o-side" aria-label="Оплата">
-            <label class="check"><input type="checkbox" data-offer><span>Я согласен с условиями <a href="/offer.html" target="_blank" rel="noopener">публичной оферты</a> и <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки данных</a></span></label>
+            <label class="check"><input type="checkbox" data-offer><span><span data-consent>Я согласен с условиями <a href="/offer.html" target="_blank" rel="noopener">публичной оферты</a> и <a href="/privacy.html" target="_blank" rel="noopener">политикой обработки данных</a></span></span></label>
             <p class="msg is-bad" data-pay-msg role="alert" hidden></p>
             <button class="btn sig paybtn" type="button" data-pay disabled>Оплатить</button>
             <p class="testmode" data-test hidden>Тестовый режим: деньги не списываются.</p>
@@ -234,16 +232,11 @@
       <a class="f-up" href="/">На главную<svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="foot-legal">
-      <span class="req">StepVPN</span>
-      <a href="/contacts.html">Контакты</a>
       <a href="/offer.html">Публичная оферта</a>
       <a href="/privacy.html">Политика конфиденциальности</a>
-      <a href="/terms.html">Пользовательское соглашение</a>
-      <a href="mailto:support@stepvpn.ru"><svg class="ic"><use href="#i-mail"/></svg>support@stepvpn.ru</a>
     </div>
   </div>
 </footer>
-<script src="/config.js?v=pay2"></script>
 <script src="/assets/legal.js?v=pay2"></script>
 <script src="/assets/api.js?v=pay2"></script>
 <script src="/assets/tariffs.js?v=pay2"></script>

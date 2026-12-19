@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>StepVPN</title>
+    <language>ru</language>
+    <item>
+      <title>StepVPN 1.0.14</title>
+      <pubDate>Fri, 18 Dec 2026 21:49:31 GMT</pubDate>
+      <sparkle:version>13</sparkle:version>
+      <sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li>Обновление ставится само и перезапускает StepVPN</li></ul>]]></description>
+      <enclosure url="https://stepvpn.ru/StepVPN-macos.zip" length="79063209" type="application/octet-stream" sparkle:edSignature="+xrm2kZ3PdRm6vRrGkKrTzeRvoQNYKR6tF3ZNj3F49L5qVJ1X24Tuo/rVY6kuf1INwtheXSRYFpl0P3Zpy0AAA==" />
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StepVPN — VPN, который не нужно выключать</title>
+<meta name="claude:search" content="Продающий сайт StepVPN: живая кнопка включения, преимущества (не нужно выключать VPN, нейросети без капчи, YouTube без рекламы, телевизор), безопасность, сравнение с обычным VPN, тарифы и пошаговая установка для App Store, Google Play, APK, Windows, Mac и Android TV. Монохром с мятным акцентом, светлая и тёмная тема.">
+<meta name="description" content="StepVPN не нужно выключать: банки и Госуслуги работают вместе с зарубежными сервисами и нейросетями. YouTube без рекламы, шифрование, Android, iPhone, Windows, Mac и Android TV. 7 дней бесплатно.">
+<meta name="theme-color" content="#0A0B0D">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://stepvpn.ru/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StepVPN">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://stepvpn.ru/">
+<meta property="og:title" content="StepVPN — VPN, который не нужно выключать">
+<meta property="og:description" content="StepVPN не нужно выключать: банки и Госуслуги работают вместе с зарубежными сервисами и нейросетями. YouTube без рекламы, шифрование, Android, iPhone, Windows, Mac и Android TV. 7 дней бесплатно.">
+<meta property="og:image" content="https://stepvpn.ru/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stepvpn.ru/og.png">
+<link rel="preload" href="assets/fonts/golos-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&amp;text=StepVPN&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=ab9">
+<script>/* Тема ставится до отрисовки: по умолчанию тёмная, светлая — только если человек сам её выбрал */(function(d){var t='dark';try{if(localStorage.getItem('stepvpn-theme')==='light')t='light'}catch(e){}d.dataset.theme=d.dataset.mode=t;if(t==='light'){var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#F3F4F1'}})(document.documentElement)</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.8 9.4V20h12.4V9.4M10 20v-5h4v5"/></g></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M11 3.5q1.3 5.2 6.5 6.5-5.2 1.3-6.5 6.5Q9.7 11.3 4.5 10 9.7 8.7 11 3.5Z"/><path d="M18 14.5q.6 2.4 3 3-2.4.6-3 3-.6-2.4-3-3 2.4-.6 3-3Z"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 6v5.6c0 4.8-3.5 8.1-8 9.7-4.5-1.6-8-4.9-8-9.7V6z"/><path d="m8.4 12 2.6 2.6 4.8-5"/></g></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20v-1a6.2 6.2 0 0 1 10.6-4.4"/><path d="m15 17.6 2.3 2.3 4.4-4.6"/></g></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5l17 17M10.2 6.2A9.6 9.6 0 0 1 12 6c5.4 0 8.8 4.6 9.5 6-.3.7-1.3 2.2-2.9 3.6M6.6 7.7C4.6 9 3.1 11 2.5 12c.7 1.4 4.1 6 9.5 6 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 0 0 4.1 4.2"/></g></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="14" height="10" rx="2"/><path d="M6 18h6M9.5 14v4"/><rect x="15.5" y="9" width="6" height="11" rx="1.6"/></g></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8M20 20v-4.5h-4.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.4 4.4 4.4L19 7.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M14 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v13M7 11.5l5 5 5-5M4.5 20.5h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8.5M7.2 6.2a7.5 7.5 0 1 0 9.6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.2 3.6a8.2 8.2 0 1 0 5.2 11.2 6.4 6.4 0 0 1-5.2-11.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3.5V18a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/><path d="M8 9.5h8M8 13h5"/></g></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h3v3h-3zM17 17h3.5v3.5H17z" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="b-tg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="M16.9 7.2c.1 0 .3 0 .5.1.1.1.2.2.2.3v.5c-.2 1.9-1 6.5-1.4 8.6-.2.9-.5 1.2-.8 1.2-.7.1-1.2-.5-1.9-.9l-2.7-1.8c-1.2-.8-.4-1.2.3-1.9.2-.2 3.2-3 3.3-3.2v-.2c-.1-.1-.2 0-.2 0-.1 0-1.8 1.1-5.1 3.3-.5.3-.9.5-1.3.5-.4 0-1.3-.2-1.9-.4-.8-.2-1.3-.4-1.3-.8 0-.2.3-.4.9-.7 3.5-1.5 5.8-2.5 7-3 3.3-1.4 4-1.6 4.5-1.6Z"/></symbol>
+  <symbol id="b-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.15-1.69 1.63-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.15-3.68 1.09-4.62 1.09Zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.46 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7Z"/></symbol>
+  <symbol id="b-play" viewBox="0 0 24 24"><path fill="#34A853" d="M1.34.92a1.5 1.5 0 0 0-.11.57v21.02c0 .22.04.42.12.6l11.16-11.09z"/><path fill="#FBBC04" d="m22.02 13.3-3.92 2.22-3.52-3.5 3.55-3.52 3.89 2.2a1.49 1.49 0 0 1 0 2.6z"/><path fill="#4285F4" d="M13.54 10.99 16.8 7.75 3.45.2a1.47 1.47 0 0 0-.95-.18z"/><path fill="#EA4335" d="m13.54 13.06-11 10.93c.3.04.61-.02.91-.18l13.32-7.54z"/></symbol>
+  <symbol id="b-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.2 10.4 4.2v7.1H3zM11.4 4 21 2.7v8.6h-9.6zM3 12.4h7.4v7.2L3 18.6zM11.4 12.4H21v8.8l-9.6-1.3z"/></symbol>
+  <symbol id="b-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2.2"/><path d="M8 20.5h8"/><path d="m10.2 8.4 4.2 2.4-4.2 2.4z" fill="currentColor"/></g></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9M12 14.5v2.2"/></g></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11 7.5h5M11 16.5h5"/></g></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16.5 6.5l2.5 2.5M14 9l2 2"/></g></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5c3-1.3 6-1.5 9-.4 3-1.1 6-.9 9 .4v3.2c0 4.3-3.3 7.8-7.3 7.8-.7 0-1.2-.9-1.7-2.2-.5 1.3-1 2.2-1.7 2.2C6.3 18.5 3 15 3 10.7z"/><path d="M7 11.2c.9-.7 2.1-.7 3 0M14 11.2c.9-.7 2.1-.7 3 0"/></g></symbol>
+  <symbol id="i-tunnel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V11a9 9 0 0 1 18 0v9M7.5 20v-8a4.5 4.5 0 0 1 9 0v8M3 20h18"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="top" id="top">
+  <a class="brand" href="#main" data-go="main" aria-label="StepVPN, наверх"><span data-wordmark></span></a>
+  <nav aria-label="Разделы" id="topNav">
+    <a href="#why" data-go="why">Почему мы</a>
+    <a href="#speed" data-go="speed">Скорость</a>
+    <a href="#security" data-go="security">Безопасность</a>
+    <a href="#pricing" data-go="pricing">Тарифы</a>
+    <a href="#download" data-go="download">Скачать</a>
+    <a href="#help" data-go="help">Помощь</a>
+  </nav>
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Переключить тему"><svg class="ic sun"><use href="#i-sun"/></svg><svg class="ic moon"><use href="#i-moon"/></svg></button>
+  <a class="btn sm" href="#download" data-go="download" aria-label="Скачать"><svg class="ic"><use href="#i-down"/></svg><span class="lbl">Скачать</span></a>
+  <button class="menu-btn" type="button" data-menu aria-controls="topNav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+</header>
+
+<main id="main">
+  <!-- Первый экран -->
+  <section class="hero">
+    <svg class="hero-steps" viewBox="0 0 600 600" aria-hidden="true"><path pathLength="100" d="M40 560h130V430h130V300h140V170h120"/><circle cx="560" cy="110" r="22"/></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow rise" style="--i:0"><span class="dot"></span>VPN, который не нужно выключать</span>
+        <h1 class="rise" style="--i:1">Пользуйтесь интернетом как&nbsp;раньше</h1>
+        <p class="lead rise" style="--i:2">Банк, Госуслуги и маркетплейсы работают одновременно с нейросетями и зарубежными сервисами, без капчи и переключений. YouTube быстрый и без рекламы, а всё, что вы делаете в сети, зашифровано.</p>
+        <div class="hero-cta rise" style="--i:3">
+          <a class="btn big" href="#download" data-go="download"><svg class="ic"><use href="#i-down"/></svg>Попробовать 7 дней бесплатно</a>
+          <a class="btn big ghost" href="#pricing" data-go="pricing">Тарифы</a>
+        </div>
+        <ul class="proof rise" style="--i:4"><li><svg class="ic"><use href="#i-bolt"/></svg>До 100 Мбит/с</li><li><svg class="ic"><use href="#i-shield"/></svg>Без капчи</li><li><svg class="ic"><use href="#i-lock"/></svg>Шифрование TLS 1.3</li></ul>
+        <ul class="hero-pl rise" style="--i:5" aria-label="Платформы">
+          <li><svg class="ic"><use href="#b-play"/></svg>Android</li>
+          <li><svg class="ic"><use href="#b-apple"/></svg>iPhone</li>
+          <li><svg class="ic"><use href="#b-win"/></svg>Windows</li>
+          <li><svg class="ic"><use href="#b-apple"/></svg>Mac</li>
+          <li><svg class="ic"><use href="#b-tv"/></svg>Android TV</li>
+        </ul>
+      </div>
+
+      <div class="hero-demo rise" style="--i:2">
+        <div class="app" id="demo" data-state="off">
+          <div class="plate">
+            <div class="status" aria-live="polite">
+              <span class="k"><span class="live"></span><span data-k>Выключено</span></span>
+              <span class="v" data-v>VPN выключен</span>
+              <span class="sub" data-sub>Нажмите, и всё заработает</span>
+            </div>
+            <button class="power" type="button" data-power aria-label="Включить">
+              <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="48.5" pathLength="100"/><circle class="arc" cx="50" cy="50" r="48.5" pathLength="100"/></svg>
+              <span class="comet"></span><span class="halo"></span>
+              <span class="disc"><svg class="ic"><use href="#i-power"/></svg></span>
+            </button>
+            <span class="hint" data-hint>Попробуйте нажать</span>
+          </div>
+          <ul class="routes">
+            <li class="route"><span class="ri"><svg class="ic"><use href="#i-globe"/></svg></span><span><span class="t">Зарубежное</span><span class="d">Сайты, сервисы, нейросети</span></span><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
+            <li class="route"><span class="ri"><svg class="ic"><use href="#i-yt"/></svg></span><span><span class="t">YouTube</span><span class="d">Быстро и без рекламы</span></span><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
+            <li class="route"><span class="ri"><svg class="ic"><use href="#i-home"/></svg></span><span><span class="t">Российское</span><span class="d">Банки и Госуслуги пускают</span></span><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#pain" data-go="pain" aria-label="Дальше"><span></span></a>
+  </section>
+
+  <!-- Знакомо? Боли обычного VPN -->
+  <section class="sec pain" id="pain">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow bad">Знакомо?</span>
+        <h2>Вы платите за&nbsp;VPN, который мешает</h2>
+        <p class="lead">Дешёвый VPN экономит на всём: тысячи людей на одном сервере, адреса из дата-центров и один путь для всего интернета. Отсюда и проблемы.</p>
+      </div>
+      <div class="pains">
+        <div class="pc" data-reveal><div class="pv pv-tog" aria-hidden="true"><span class="vpnl">VPN</span><span class="sw2"><i></i></span><span class="msg"><em class="m1">Банк: отключите VPN</em><em class="m2">Банк открылся</em></span></div><span class="px"><svg class="ic"><use href="#i-x"/></svg></span><b>Выключаете VPN, чтобы заплатить</b><p>Банк, Госуслуги и маркетплейс не пускают, пока VPN включён. Включили, выключили, снова включили.</p></div>
+        <div class="pc" data-reveal><div class="pv pv-slow" aria-hidden="true"><span class="spin"></span><div class="bar"><i></i></div><small>0,8 Мбит/с</small></div><span class="px"><svg class="ic"><use href="#i-x"/></svg></span><b>Всё грузится медленно</b><p>Вечером сервер переполнен: видео в низком качестве, сайты открываются через раз.</p></div>
+        <div class="pc" data-reveal><div class="pv pv-cap" aria-hidden="true"><span class="cbx"><i></i></span><span class="cap-t">Я не робот</span><span class="g9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><span class="px"><svg class="ic"><use href="#i-x"/></svg></span><b>Капча на каждом шагу</b><p>«Подтвердите, что вы не робот», подозрительный вход, блокировка аккаунта в нейросети.</p></div>
+        <div class="pc" data-reveal><div class="pv pv-log" aria-hidden="true"><div class="lines"><em>10:41 · сайт банка</em><em>10:42 · почта</em><em>10:43 · ваш адрес</em><em>10:44 · переписка</em><em>10:41 · сайт банка</em></div><span class="rec">запись</span></div><span class="px"><svg class="ic"><use href="#i-x"/></svg></span><b>Непонятно, кто видит ваши данные</b><p>Бесплатные и дешёвые сервисы пишут журналы, а у прокси шифрование бывает слабым или его нет вовсе.</p></div>
+        <div class="pc" data-reveal><div class="pv pv-yt" aria-hidden="true"><span class="spin"></span><span class="ad">Реклама · 0:15</span><div class="tl"><i></i></div></div><span class="px"><svg class="ic"><use href="#i-x"/></svg></span><b>YouTube с рекламой и кружком</b><p>Ролики подвисают, а реклама никуда не делась.</p></div>
+        <div class="pc" data-reveal><div class="pv pv-tv" aria-hidden="true"><div class="scrn"><span class="spin"></span><small>Нет подключения</small></div><span class="leg"></span></div><span class="px"><svg class="ic"><use href="#i-x"/></svg></span><b>На телевизоре не работает</b><p>Приложения для Android TV нет, и YouTube на большом экране снова тормозит.</p></div>
+      </div>
+      <p class="bridge" data-reveal><span class="dot"></span>StepVPN сделан, чтобы всё это закончилось.</p>
+    </div>
+  </section>
+  <!-- Как это работает -->
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Как StepVPN решает</span>
+        <h2>Каждому приложению — свой путь</h2>
+        <p class="lead">Разбираться в настройках не нужно. StepVPN сам решает, куда отправить каждый запрос, и следит, чтобы все галочки горели.</p>
+      </div>
+      <div class="rmap" data-reveal aria-hidden="true">
+        <div class="r-src"><span class="r-ph"><svg class="ic"><use href="#i-devices"/></svg></span><b>Ваше устройство</b><small><span class="live"></span>StepVPN включён</small></div>
+        <div class="r-lanes">
+          <div class="lane ru"><div class="trk"><em>Напрямую</em><i></i><i></i><i></i></div><div class="dst"><span class="di"><svg class="ic"><use href="#i-home"/></svg></span><span><b>Банк, Госуслуги</b><small>как без VPN</small></span><span class="dk"><svg class="ic"><use href="#i-check"/></svg></span></div></div>
+          <div class="lane yt"><div class="trk"><em>Быстрый путь</em><i></i><i></i><i></i></div><div class="dst"><span class="di"><svg class="ic"><use href="#i-yt"/></svg></span><span><b>YouTube</b><small>без рекламы</small></span><span class="dk"><svg class="ic"><use href="#i-check"/></svg></span></div></div>
+          <div class="lane us"><div class="trk"><em><svg class="ic"><use href="#i-lock"/></svg>Туннель</em><i></i><i></i><i></i></div><div class="dst"><span class="di"><svg class="ic"><use href="#i-sparkle"/></svg></span><span><b>Нейросети, зарубежное</b><small>через свой сервер</small></span><span class="dk"><svg class="ic"><use href="#i-check"/></svg></span></div></div>
+        </div>
+      </div>
+      <div class="how-grid">
+        <div class="how" data-reveal data-checks>
+          <div class="how-row"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Зарубежные сайты и приложения</b><small>Через сервер в США</small></span><svg class="ic hi"><use href="#i-globe"/></svg></div>
+          <div class="how-row"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Нейросети</b><small>Всегда через США</small></span><svg class="ic hi"><use href="#i-sparkle"/></svg></div>
+          <div class="how-row"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>YouTube</b><small>Свой быстрый путь, без рекламы</small></span><svg class="ic hi"><use href="#i-yt"/></svg></div>
+          <div class="how-row"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Российские сайты и приложения</b><small>Как без VPN: банки и Госуслуги пускают</small></span><svg class="ic hi"><use href="#i-home"/></svg></div>
+          <div class="how-row"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Быстрый путь</b><small>Тормозит один — StepVPN сам переключится</small></span><svg class="ic hi"><use href="#i-refresh"/></svg></div>
+          <div class="how-row"><span class="ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Если связь пропала</b><small>Интернет подождёт, пока VPN вернётся</small></span><svg class="ic hi"><use href="#i-shield"/></svg></div>
+        </div>
+        <div class="apps" data-reveal data-apps>
+          <div class="apps-h"><span class="live"></span>VPN включён. Открыто сейчас:</div>
+          <div class="tiles">
+            <span class="tile"><svg class="ic"><use href="#i-home"/></svg>Банк<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#i-sparkle"/></svg>Нейросети<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#i-shield"/></svg>Госуслуги<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#i-yt"/></svg>YouTube<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#i-devices"/></svg>Маркетплейс<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#i-globe"/></svg>Зарубежный магазин<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#i-chat"/></svg>Соцсети<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+            <span class="tile"><svg class="ic"><use href="#b-tv"/></svg>Стриминг<i><svg class="ic"><use href="#i-check"/></svg></i></span>
+          </div>
+          <p class="apps-f">Всё одновременно, без переключений.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Почему мы -->
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Почему StepVPN</span>
+        <h2>Включили один раз — и&nbsp;работает всё</h2>
+        <p class="lead">Обычный VPN гонит весь интернет через одну страну. Банк не пускает, маркетплейс просит выключить VPN, российские сайты грузятся медленно. StepVPN сам выбирает путь для каждого сайта и приложения, поэтому его не нужно выключать никогда.</p>
+      </div>
+      <div class="bento">
+        <article class="card c-us dark" data-reveal>
+          <span class="ci"><svg class="ic"><use href="#i-power"/></svg></span>
+          <h3>Не нужно выключать VPN</h3>
+          <p>Переходите из банка в нейросеть, из Госуслуг в зарубежный магазин, из маркетплейса в соцсеть. Всё работает одновременно, а российские приложения видят обычное российское подключение и не просят отключить VPN.</p>
+          <div class="apps-mini" aria-hidden="true"><span>Банк</span><span>Госуслуги</span><span>Маркетплейс</span><span>Такси</span><span>Нейросети</span><span>Соцсети</span><span>Стриминг</span></div>
+        </article>
+        <article class="card c-yt" data-reveal>
+          <span class="ci"><svg class="ic"><use href="#i-bolt"/></svg></span>
+          <h3>До 100 Мбит/с</h3>
+          <p>Серверы не перегружены, поэтому скорость не падает вечером. 4K-видео идёт без пауз.</p>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="card c-in" data-reveal>
+          <span class="ci"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          <h3>Нейросети и зарубежные подписки</h3>
+          <p>ChatGPT, Claude и другие нейросети, зарубежные стриминги и сервисы работают, в том числе те, что сами не пускают пользователей из России.</p>
+          <div class="viz"><div class="chat2" aria-hidden="true"><span class="q">Составь план поездки на выходные</span><span class="a"><span class="dots"><i></i><i></i><i></i></span><span class="txt"><i></i><i></i><i></i></span></span><span class="nocap"><svg class="ic"><use href="#i-check"/></svg>без капчи</span></div></div>
+        </article>
+        <article class="card c-np" data-reveal>
+          <span class="ci"><svg class="ic"><use href="#i-yt"/></svg></span>
+          <h3>YouTube быстро и&nbsp;без&nbsp;рекламы</h3>
+          <p>У видео свой быстрый путь, а рекламные вставки отрезаются. Ролики и Shorts начинаются сразу.</p>
+          <div class="viz"><div class="ytp" aria-hidden="true"><div class="scr2"><span class="play"></span><span class="ad2">Реклама</span><span class="hd">4K</span></div><div class="tl2"><i></i></div></div></div>
+        </article>
+        <article class="card c-all" data-reveal>
+          <span class="ci"><svg class="ic"><use href="#b-tv"/></svg></span>
+          <h3>Даже на телевизоре</h3>
+          <p>Android, iPhone, Windows, Mac и отдельное приложение для Android TV. Одна подписка на все устройства.</p>
+          <div class="viz viz-tv"><div class="tvs" aria-hidden="true"><div class="tv-scr"><span class="tv-on"><span class="live"></span>StepVPN</span><span class="play"></span><span class="tv-hd">4K</span><i class="tv-tl"><em></em></i></div><span class="tv-leg"></span></div><div class="dev-row" aria-hidden="true"><span><svg class="ic"><use href="#b-play"/></svg></span><span><svg class="ic"><use href="#b-apple"/></svg></span><span><svg class="ic"><use href="#b-win"/></svg></span><span><svg class="ic"><use href="#b-tv"/></svg></span></div></div>
+        </article>
+      </div>
+
+      <article class="line" data-reveal>
+        <div class="line-copy">
+          <span class="ci"><svg class="ic"><use href="#i-shield"/></svg></span>
+          <h3>Чистая линия: без капчи и&nbsp;проверок «вы&nbsp;не&nbsp;робот»</h3>
+          <p>Большинство VPN работают на адресах дата-центров. С них же круглосуточно ходят боты, поэтому сайты встречают такие адреса капчей, просят подтвердить вход, а нейросети и банки могут заблокировать аккаунт. У StepVPN отдельная линия не из дата-центра: для сайтов вы обычный пользователь, и всё горит зелёным.</p>
+        </div>
+        <div class="line-vs" aria-hidden="true">
+          <div class="trust" data-trust>
+            <small>Как сайты оценивают адрес</small>
+            <div class="tr bad"><span>Адрес дата-центра</span><i><em></em></i><b>Подозрительный</b></div>
+            <div class="tr good"><span>Линия StepVPN</span><i><em></em></i><b>Обычный человек</b></div>
+          </div>
+          <div class="lv bad"><small>Адрес дата-центра</small><span><svg class="ic"><use href="#i-x"/></svg>Подтвердите, что вы не робот</span><span><svg class="ic"><use href="#i-x"/></svg>Подозрительный вход в аккаунт</span><span><svg class="ic"><use href="#i-x"/></svg>Сервис недоступен для вашей сети</span></div>
+          <div class="lv good"><small>Линия StepVPN</small><span><svg class="ic"><use href="#i-check"/></svg>Нейросети открываются сразу</span><span><svg class="ic"><use href="#i-check"/></svg>Без капчи</span><span><svg class="ic"><use href="#i-check"/></svg>Вход в аккаунты как обычно</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Скорость -->
+  <section class="sec" id="speed">
+    <div class="wrap speed-grid">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Скорость</span>
+        <h2>До&nbsp;100&nbsp;Мбит/с на&nbsp;каждом сервере</h2>
+        <p class="lead">Мы не набиваем сервер тысячами пользователей, поэтому скорость не проседает вечером. А российские сайты вообще идут коротким путём и открываются так же быстро, как без VPN.</p>
+        <ul class="speed-list">
+          <li class="sl-4k"><span class="sl-i"><svg class="ic"><use href="#i-yt"/></svg></span><b>4K-видео</b><span>без пауз и переключения качества</span><i class="sl-v" aria-hidden="true"><em>4K</em><u><s></s></u></i></li>
+          <li class="sl-dl"><span class="sl-i"><svg class="ic"><use href="#i-down"/></svg></span><b>Фильм на 2 ГБ</b><span>скачивается примерно за 3 минуты</span><i class="sl-v" aria-hidden="true"><u><s></s></u><em data-dl>0%</em></i></li>
+          <li class="sl-call"><span class="sl-i"><svg class="ic"><use href="#i-chat"/></svg></span><b>Видеозвонки</b><span>в HD, без заиканий</span><i class="sl-v" aria-hidden="true"><em>HD</em><q><s></s><s></s><s></s><s></s><s></s><s></s><s></s></q></i></li>
+          <li class="sl-ai"><span class="sl-i"><svg class="ic"><use href="#i-sparkle"/></svg></span><b>Нейросети</b><span>отвечают сразу, без капчи</span><i class="sl-v" aria-hidden="true"><q><s></s><s></s><s></s></q><em>Ответ готов</em></i></li>
+        </ul>
+      </div>
+      <div class="meter" data-reveal data-meter aria-hidden="true">
+        <div class="gauge">
+          <svg viewBox="0 0 200 160"><path class="g-track" d="M30.7 140 A80 80 0 1 1 169.3 140" pathLength="100"/><path class="g-fill" d="M30.7 140 A80 80 0 1 1 169.3 140" pathLength="100"/></svg>
+          <div class="g-num"><b data-mnum>0</b><small>Мбит/с</small></div>
+        </div>
+        <div class="cmp">
+          <div class="cb"><span>Обычный VPN вечером<b>проседает</b></span><i class="slow"><em></em></i></div>
+          <div class="cb us"><span>StepVPN<b>до 100</b></span><i class="fast"><em></em></i></div>
+        </div>
+        <p class="note">Скорость зависит и от вашего интернета: StepVPN её не урезает.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Безопасность -->
+  <section class="sec sec-dark" id="security">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Безопасность</span>
+        <h2>Не просто прокси, а&nbsp;зашифрованный туннель</h2>
+        <p class="lead">Прокси обычно пересылает только запросы браузера и часто без надёжного шифрования. StepVPN заворачивает весь трафик устройства в защищённый туннель до нашего сервера: приложения, браузер, адреса сайтов.</p>
+      </div>
+      <div class="tunnel" data-reveal aria-hidden="true">
+        <span class="end"><svg class="ic"><use href="#i-devices"/></svg>Ваше устройство</span>
+        <span class="pipe"><span class="lock"><svg class="ic"><use href="#i-lock"/></svg>TLS 1.3</span><i>8f#Qa</i><i>z!7Kd</i><i>@r2Lp</i><i>X9&amp;wm</i></span>
+        <span class="end sig"><svg class="ic"><use href="#i-server"/></svg>Сервер StepVPN</span>
+      </div>
+      <div class="peek" data-reveal aria-hidden="true">
+        <div class="pk bad"><small><svg class="ic"><use href="#i-x"/></svg>Без шифрования видно всем в сети</small><code>bank.ru/login · логин anna · пароль ••••••</code></div>
+        <div class="pk good"><small><svg class="ic"><use href="#i-lock"/></svg>Со StepVPN видно только это</small><code data-scramble>bank.ru/login · логин anna · пароль ••••••</code></div>
+      </div>
+      <div class="sec-grid">
+        <article class="scard" data-reveal><span class="ci"><svg class="ic"><use href="#i-lock"/></svg></span><h3>Шифрование всего трафика</h3><p>TLS 1.3, тот же стандарт, что у онлайн-банков. В общественном Wi-Fi перехваченные данные — бессмысленный набор байтов.</p></article>
+        <article class="scard" data-reveal><span class="ci"><svg class="ic"><use href="#i-tunnel"/></svg></span><h3>Туннель для всего устройства</h3><p>Через него идут все приложения, а не только браузер. Запросы адресов сайтов (DNS) тоже внутри и не утекают к провайдеру.</p></article>
+        <article class="scard" data-reveal><span class="ci"><svg class="ic"><use href="#i-server"/></svg></span><h3>Своя линия</h3><p>Трафик идёт через наши собственные серверы и отдельную линию не из дата-центра, без случайных бесплатных узлов и посредников.</p></article>
+        <article class="scard" data-reveal><span class="ci"><svg class="ic"><use href="#i-mask"/></svg></span><h3>Выглядит как обычный сайт</h3><p>Подключение маскируется под обычный защищённый HTTPS. Его трудно отличить от остального трафика, поэтому его сложнее замедлить.</p></article>
+        <article class="scard" data-reveal><span class="ci"><svg class="ic"><use href="#i-eye-off"/></svg></span><h3>Без истории</h3><p>Мы не храним, какие сайты вы открываете, и не продаём данные. Хранить просто нечего.</p></article>
+        <article class="scard" data-reveal><span class="ci"><svg class="ic"><use href="#i-shield"/></svg></span><h3>Ничего мимо VPN</h3><p>Пропала связь — интернет подождёт, пока туннель вернётся, а не пойдёт напрямую. У каждого устройства свой ключ, потерянное отключается из аккаунта.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сравнение -->
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Сравнение</span>
+        <h2>Обычный VPN или StepVPN</h2>
+        <p class="lead">Вот за что вы платите в каждом случае.</p>
+      </div>
+      <div class="score" data-reveal data-score aria-hidden="true">
+        <div class="sc-c bad"><span>Обычный VPN или прокси</span><b><em data-n="1">0</em> из 10</b><i><u style="--w:.1"></u></i></div>
+        <div class="sc-c good"><span>StepVPN</span><b><em data-n="10">0</em> из 10</b><i><u style="--w:1"></u></i></div>
+      </div>
+      <div class="vs" data-reveal>
+        <div class="vs-row vs-h"><span></span><span>Обычный VPN или прокси</span><span class="us">StepVPN</span></div>
+        <div class="vs-row"><span>Банк, Госуслуги, маркетплейсы</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Просят выключить VPN</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Работают с VPN</span></div>
+        <div class="vs-row"><span>Зарубежные сервисы и нейросети</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Открываются</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Открываются</span></div>
+        <div class="vs-row"><span>Скорость</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Падает вечером, сервер переполнен</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>До 100 Мбит/с на сервере</span></div>
+        <div class="vs-row"><span>Российские сайты</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Медленно, через другую страну</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Быстро, как без VPN</span></div>
+        <div class="vs-row"><span>YouTube</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>С рекламой, как повезёт</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Быстро и без рекламы</span></div>
+        <div class="vs-row"><span>Капча и «вы не робот»</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Постоянно, адрес дата-центра</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Чистая линия, без капчи</span></div>
+        <div class="vs-row"><span>Шифрование</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>У прокси бывает слабое или никакого</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Весь трафик, TLS 1.3</span></div>
+        <div class="vs-row"><span>Личные данные</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Пишутся в журналы, неясно, кто их видит</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Шифрование, история не хранится</span></div>
+        <div class="vs-row"><span>Выключать VPN</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Каждый раз ради банка</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Никогда</span></div>
+        <div class="vs-row"><span>Телевизор</span><span class="no"><svg class="ic"><use href="#i-x"/></svg>Приложения часто нет</span><span class="yes"><svg class="ic"><use href="#i-check"/></svg>Android TV и Google TV</span></div>
+      </div>
+      <div class="vs-cta" data-reveal><span>Дороже обычного VPN, потому что это другой продукт.</span><a class="btn" href="#pricing" data-go="pricing">Смотреть тарифы</a></div>
+    </div>
+  </section>
+
+  <!-- Тарифы -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Тарифы</span>
+        <h2>Дороже обычного VPN. И&nbsp;есть за&nbsp;что</h2>
+        <p class="lead">Первые 7 дней бесплатно, а за 3 месяца, полгода или год — скидка до 20%. Во всех тарифах одно и то же: все сайты и сервисы, российские приложения с включённым VPN, YouTube без рекламы, шифрование и приложения для всех платформ.</p>
+      </div>
+      <div class="worth" data-reveal>
+        <div><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></i><b>Своя чистая линия</b><span>не дешёвый адрес дата-центра, поэтому без капчи и блокировок аккаунтов</span></div>
+        <div><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/></svg></i><b>Серверы без перегруза</b><span>до 100 Мбит/с в любое время суток</span></div>
+        <div><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v6a4 4 0 0 0 4 4h8"/><path d="M6 20v-6"/><path d="M15 11l3 3-3 3"/><circle cx="6" cy="4" r="1.5"/></svg></i><b>Два пути сразу</b><span>российское и зарубежное работают одновременно, VPN не выключается</span></div>
+      </div>
+      <div class="period" role="radiogroup" aria-label="Срок подписки" data-reveal><button type="button" role="radio" aria-checked="true" data-k="1">Месяц</button><button type="button" role="radio" aria-checked="false" data-k="3">3 месяца<em>−10%</em></button><button type="button" role="radio" aria-checked="false" data-k="6">Полгода<em>−15%</em></button><button type="button" role="radio" aria-checked="false" data-k="12">Год<em>−20%</em></button></div>
+      <div class="plans">
+        <article class="plan trial" data-reveal>
+          <span class="pn">Пробный</span>
+          <div class="price"><b>0 ₽</b><span>7 дней</span></div>
+          <p class="pd">До 3 устройств</p>
+          <p class="pe">Все возможности, без ограничений</p>
+          <a class="btn" href="#download" data-go="download">Начать бесплатно</a>
+        </article>
+        <article class="plan" data-reveal>
+          <span class="pn">Для себя</span>
+          <div class="price" data-m="700" data-d="3"><b>700 ₽</b><span>в месяц</span></div>
+          <p class="pd">До 3 устройств</p>
+          <p class="pe" data-pe>Около 23 ₽ в день: телефон, ноутбук и телевизор</p>
+          <a class="btn ghost" href="#download" data-go="download">Выбрать</a>
+        </article>
+        <article class="plan hot" data-reveal>
+          <span class="pn">Для семьи</span>
+          <div class="price" data-m="1000" data-d="6"><b>1000 ₽</b><span>в месяц</span></div>
+          <p class="pd">До 6 устройств</p>
+          <p class="pe" data-pe>Около 33 ₽ в день, 167 ₽ за устройство</p>
+          <a class="btn sig" href="#download" data-go="download">Выбрать</a>
+        </article>
+        <article class="plan" data-reveal>
+          <span class="pn">Для большой семьи</span>
+          <div class="price" data-m="1500" data-d="15"><b>1500 ₽</b><span>в месяц</span></div>
+          <p class="pd">До 15 устройств</p>
+          <p class="pe" data-pe>50 ₽ в день, 100 ₽ за устройство</p>
+          <a class="btn ghost" href="#download" data-go="download">Выбрать</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Скачать -->
+  <section class="sec dl" id="download">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Скачать</span>
+        <h2>Как скачать StepVPN?</h2>
+        <p class="lead">Выберите, где будете ставить, покажем по шагам. Если магазин пишет, что приложение недоступно в вашей стране, шаги расскажут, что делать.</p>
+      </div>
+      <div class="plats" role="tablist" aria-label="Где скачать" data-reveal>
+        <button class="plat" role="tab" type="button" data-plat="appstore"><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span><span class="mk mk-appstore"><svg class="ic"><use href="#b-apple"/></svg></span><span><b>App Store</b><small>iPhone и iPad</small></span></button>
+        <button class="plat" role="tab" type="button" data-plat="play"><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span><span class="mk mk-play"><svg class="ic"><use href="#b-play"/></svg></span><span><b>Google Play</b><small>Android</small></span></button>
+        <button class="plat" role="tab" type="button" data-plat="apk"><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span><span class="mk mk-apk"><svg class="ic"><use href="#i-down"/></svg></span><span><b>Файл APK</b><small>Android без магазина</small></span></button>
+        <button class="plat" role="tab" type="button" data-plat="windows"><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span><span class="mk mk-windows"><svg class="ic"><use href="#b-win"/></svg></span><span><b>Windows</b><small>10 и 11</small></span></button>
+        <button class="plat" role="tab" type="button" data-plat="mac"><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span><span class="mk mk-mac"><svg class="ic"><use href="#b-apple"/></svg></span><span><b>Mac</b><small>MacBook и iMac</small></span></button>
+        <button class="plat" role="tab" type="button" data-plat="tv"><span class="tick"><svg class="ic"><use href="#i-check"/></svg></span><span class="mk mk-tv"><svg class="ic"><use href="#b-tv"/></svg></span><span><b>Android TV</b><small>ТВ и приставки</small></span></button>
+      </div>
+      <div class="direct" id="dlDirect" aria-live="polite"></div>
+      <div class="dl-grid" id="dlSteps" role="tabpanel">
+        <div class="dl-left">
+          <div class="dl-cap" id="dlCap" aria-live="polite"></div>
+          <div class="stage" id="dlStage"></div>
+          <div class="dl-nav"><button type="button" id="dlPrev" aria-label="Предыдущий шаг"><svg class="ic flip"><use href="#i-arrow"/></svg></button><span class="count" id="dlCount"></span><button type="button" class="next" id="dlNext"></button></div>
+        </div>
+        <div class="dl-right">
+          <ol class="dl-list" id="dlList"></ol>
+          <a class="help-link" href="#help" data-go="help"><span class="hi"><svg class="ic"><use href="#i-chat"/></svg></span><span><b>Не получается установить?</b><small>Ответы на частые проблемы</small></span><svg class="ic go"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Помощь -->
+  <section class="sec" id="help">
+    <div class="wrap help-wrap">
+      <div class="help-side">
+        <div class="sec-head" data-reveal>
+        <span class="eyebrow">Помощь</span>
+        <h2>Не получается скачать?</h2>
+        <p class="lead">Чаще всего мешает одно из этого. Если ответа нет, напишите в поддержку.</p>
+      </div>
+        <div class="sup" data-reveal aria-hidden="true">
+          <div class="sup-h"><span class="sup-av"><svg class="ic"><use href="#b-tg"/></svg></span><span><b>Поддержка StepVPN</b><small>в Telegram</small></span></div>
+          <div class="sup-b">
+            <span class="m me m1">Магазин пишет, что приложение недоступно</span>
+            <span class="m typing m2"><i></i><i></i><i></i></span>
+            <span class="m them m3">Смените страну аккаунта на Россию. Шаги есть на сайте, во вкладке App Store</span>
+            <span class="m me m4">Получилось, всё скачалось!<svg class="ic"><use href="#i-check"/></svg></span>
+          </div>
+        </div>
+      <div class="ask" data-reveal>
+        <svg class="ic tg"><use href="#b-tg"/></svg>
+        <span><b>Не нашли ответ?</b><small>Напишите в поддержку в Telegram, разберёмся.</small></span>
+        <a class="btn" id="botLink" href="#help">Написать</a>
+      </div>
+      </div>
+      <div class="faq" data-reveal>
+        <details>
+          <summary><span class="qi qi-blue"><svg class="ic"><use href="#i-globe"/></svg></span><span class="qt">Магазин пишет, что приложение недоступно в моей стране</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Значит, у вашего аккаунта в магазине выбрана другая страна, а StepVPN опубликован в российских App Store и Google Play. Варианта три:</p>
+            <ul>
+              <li>на iPhone смените страну Аккаунта Apple на Россию, по шагам во вкладке <a class="inl" href="#download" data-pick="appstore">App Store</a>;</li>
+              <li>на Android проще поставить <a class="inl" href="#download" data-pick="apk">файл APK</a>: страна для этого не нужна;</li>
+              <li>на телевизоре тоже можно поставить файлом через Downloader, шаги во вкладке <a class="inl" href="#download" data-pick="tv">Android TV</a>.</li>
+            </ul>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-green"><svg class="ic"><use href="#b-play"/></svg></span><span class="qt">Android не даёт установить файл</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Android по умолчанию ставит приложения только из магазина. Для файла APK нужно один раз разрешить установку:</p>
+            <ol>
+              <li>Откройте скачанный файл. Android покажет «Установка заблокирована».</li>
+              <li>Нажмите «Настройки» и включите «Разрешить из этого источника» для браузера или «Файлов».</li>
+              <li>Вернитесь назад и нажмите «Установить». Если Play Защита спросит, нажмите «Подробнее» → «Всё равно установить».</li>
+            </ol>
+            <p class="muted">После установки разрешение можно выключить обратно.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-blue"><svg class="ic"><use href="#b-win"/></svg></span><span class="qt">Windows пишет «Система Windows защитила ваш компьютер»</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Это синее окно фильтра SmartScreen. Он предупреждает обо всех новых программах, которые ещё мало кто скачивал.</p>
+            <ol>
+              <li>Нажмите ссылку «Подробнее» под текстом.</li>
+              <li>Проверьте, что файл называется StepVPN-Setup.exe, и нажмите «Выполнить в любом случае».</li>
+              <li>Windows спросит, разрешить ли программе вносить изменения. Нажмите «Да»: без этого VPN не сможет создать сетевое подключение.</li>
+            </ol>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-gray"><svg class="ic"><use href="#b-apple"/></svg></span><span class="qt">Mac пишет, что не удалось проверить разработчика</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>macOS так отвечает на программы, скачанные не из App Store. Открыть StepVPN можно в настройках:</p>
+            <ol>
+              <li>Закройте окно с предупреждением кнопкой «Готово».</li>
+              <li>Откройте «Системные настройки» → «Конфиденциальность и безопасность».</li>
+              <li>Внизу будет строка про StepVPN. Нажмите «Всё равно открыть» и подтвердите паролем Mac.</li>
+            </ol>
+            <p class="muted">Так нужно сделать только при первом запуске.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-green"><svg class="ic"><use href="#b-tv"/></svg></span><span class="qt">Какой телевизор подойдёт?</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Любой телевизор или приставка на Android TV и Google TV: Sony, Philips, TCL, Haier, Xiaomi Mi Box, Chromecast с Google TV и другие. На Tizen (Samsung) и webOS (LG) приложение не установится, к ним подойдёт приставка на Android TV.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-blue"><svg class="ic"><use href="#i-home"/></svg></span><span class="qt">Банк или Госуслуги точно будут работать с включённым VPN?</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Да. Российские сайты и приложения StepVPN отправляет российским путём, поэтому они видят обычное подключение из России и не просят выключить VPN. Это главное, ради чего мы делали StepVPN.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-amber"><svg class="ic"><use href="#i-bolt"/></svg></span><span class="qt">Почему StepVPN дороже других VPN?</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Дешёвый VPN держит тысячи людей на одном сервере с адресом дата-центра. Отсюда вечерние тормоза, капча и VPN, который приходится выключать ради банка. Мы платим за чистую линию и серверы без перегруза и ведём российское и зарубежное разными путями. Поэтому дороже, и поэтому всё работает.</p>
+          </div></div>
+        </details>
+        <details>
+          <summary><span class="qi qi-green"><svg class="ic"><use href="#i-devices"/></svg></span><span class="qt">Сколько устройств можно подключить?</span><span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans"><div>
+            <p>Зависит от тарифа: до 3, до 6 или до 15. Пробные 7 дней — до 3 устройств. Устройства можно менять: отключили старое, подключили новое.</p>
+          </div></div>
+        </details>
+      </div>
+</section>
+
+  <!-- Финальный призыв -->
+  <!-- Финальный призыв -->
+  <section class="final" id="start">
+    <div class="wrap final-in">
+      <div class="final-copy" data-reveal>
+        <span class="f-eye"><span class="live"></span>Пробный период</span>
+        <h2>7 дней StepVPN бесплатно</h2>
+        <p>Поставьте на телефон, ноутбук и телевизор и проверьте сами: банк, нейросети и YouTube работают одновременно.</p>
+        <ul class="f-list">
+          <li><svg class="ic"><use href="#i-check"/></svg>До 3 устройств сразу</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Все возможности, без урезанной версии</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Не понравится — просто не продлевайте</li>
+        </ul>
+        <div class="f-cta">
+          <a class="btn big sig" href="#download" data-go="download"><svg class="ic"><use href="#i-down"/></svg>Скачать StepVPN</a>
+          <a class="btn big ghost" href="#pricing" data-go="pricing">Тарифы</a>
+        </div>
+      </div>
+      <div class="trial" data-reveal aria-hidden="true">
+        <div class="ring">
+          <svg viewBox="0 0 120 120"><g class="segs"><path d="M63.17 8.10A52 52 0 0 1 98.60 25.16"/><path d="M102.56 30.12A52 52 0 0 1 111.31 68.45"/><path d="M109.90 74.64A52 52 0 0 1 85.38 105.39"/><path d="M79.66 108.14A52 52 0 0 1 40.34 108.14"/><path d="M34.62 105.39A52 52 0 0 1 10.10 74.64"/><path d="M8.69 68.45A52 52 0 0 1 17.44 30.12"/><path d="M21.40 25.16A52 52 0 0 1 56.83 8.10"/></g></svg>
+          <div class="ring-c"><b data-days>7</b><small>дней бесплатно</small></div>
+        </div>
+        <div class="f-devs">
+          <span><svg class="ic"><use href="#b-apple"/></svg>iPhone</span>
+          <span><svg class="ic"><use href="#b-win"/></svg>Ноутбук</span>
+          <span><svg class="ic"><use href="#b-tv"/></svg>Телевизор</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="f-brand">
+        <span data-wordmark></span>
+        <p>VPN, который не нужно выключать. Российские приложения, нейросети и зарубежные сервисы работают одновременно.</p>
+        <a class="f-try" href="#download" data-go="download"><svg class="ic"><use href="#i-down"/></svg>Попробовать 7 дней бесплатно</a>
+      </div>
+      <nav class="f-col" aria-label="Разделы">
+        <b>StepVPN</b>
+        <ul>
+          <li><a href="#why" data-go="why">Почему StepVPN</a></li>
+          <li><a href="#speed" data-go="speed">Скорость</a></li>
+          <li><a href="#security" data-go="security">Безопасность</a></li>
+          <li><a href="#compare" data-go="compare">Сравнение</a></li>
+          <li><a href="#pricing" data-go="pricing">Тарифы</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Скачать">
+        <b>Скачать</b>
+        <ul>
+          <li><a href="#download" data-pick="appstore"><svg class="ic"><use href="#b-apple"/></svg>iPhone и iPad</a></li>
+          <li><a href="#download" data-pick="play"><svg class="ic"><use href="#b-play"/></svg>Android</a></li>
+          <li><a href="#download" data-pick="apk"><svg class="ic"><use href="#i-down"/></svg>Файл APK</a></li>
+          <li><a href="#download" data-pick="windows"><svg class="ic"><use href="#b-win"/></svg>Windows</a></li>
+          <li><a href="#download" data-pick="mac"><svg class="ic"><use href="#b-apple"/></svg>Mac</a></li>
+          <li><a href="#download" data-pick="tv"><svg class="ic"><use href="#b-tv"/></svg>Android TV</a></li>
+        </ul>
+      </nav>
+      <nav class="f-col" aria-label="Помощь">
+        <b>Помощь</b>
+        <ul>
+          <li><a href="#help" data-go="help">Не получается скачать</a></li>
+          <li><a href="#help" data-go="help">Частые вопросы</a></li>
+          <li><a data-bot href="#help"><svg class="ic"><use href="#b-tg"/></svg>Telegram</a></li>
+          <li><a data-mail href="#help"><svg class="ic"><use href="#i-chat"/></svg><span>Почта</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-bot">
+      <div class="f-legal">
+        <span class="f-copy">© <span data-year>2026</span> StepVPN</span>
+        <span class="req">StepVPN</span>
+      </div>
+      <nav class="f-docs" aria-label="Документы">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="terms.html">Пользовательское соглашение</a>
+        <a href="offer.html">Публичная оферта</a>
+        <a class="f-up" href="#top" data-go="top">Наверх<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="Наверх"><svg class="ic"><use href="#i-arrow"/></svg></button>
+<script src="config.js?v=ab9"></script>
+<script src="assets/site.js?v=ab9"></script>
+</body>
+</html>

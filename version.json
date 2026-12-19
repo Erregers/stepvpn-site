@@ -1,19 +1,19 @@
 {
   "android": {
-    "versionCode": 15,
-    "versionName": "1.0.16",
-    "url": "https://stepvpn.ru/StepVPN.apk",
-    "sha256": "f5f31ea21033c967d01b8a8aca33cfab6e3bef6fb3e6e671981c8b4dcfbb03da",
-    "size": 65344267,
-    "notes": "Новый дизайн: главная, профиль, подписка, устройства\nУведомления и колокольчик на главной\nВкладка «Скорость» снова в меню\nИсправлены ошибки и вылеты"
+    "versionCode": 16,
+    "versionName": "1.0.17",
+    "url": "https://kubik-595df8.duckdns.org:18444/dl/StepVPN.apk",
+    "sha256": "d09848041798f1cee5c2e806e2d883f39507407336ffaf838eb6cadd6a4c66ce",
+    "size": 65225483,
+    "notes": "Новая подпись: обновление поверх не встанет\nУдалите StepVPN и установите заново с сайта https://kubik-595df8.duckdns.org:18444\nПосле установки войдите через Telegram"
   },
   "windows": {
-    "build": 14,
-    "versionName": "1.0.15",
-    "url": "https://stepvpn.ru/StepVPN-Setup.exe",
-    "sha256": "9e6c241a87ef8631d6347c96abebb37aab66a57a18c25dde91b404acca099269",
-    "size": 31184348,
-    "notes": "Новые настройки: тема, обновления, уведомления, документы\nПоддержка прямо в Telegram\nУдаление аккаунта из приложения\nВход через Google, Яндекс и по почте"
+    "build": 16,
+    "versionName": "1.0.17",
+    "url": "https://kubik-595df8.duckdns.org:18444/dl/StepVPN-Setup.exe",
+    "sha256": "a9e7cba4085bc8f24d918992b5c825d03514a01651008078680f217c8ca2c749",
+    "size": 31360013,
+    "notes": "Оплата и тарифы теперь на сайте\nВход через Telegram\nИсправлены ошибки"
   },
   "macos": {
     "build": 14,
